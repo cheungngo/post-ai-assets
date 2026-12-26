@@ -1,0 +1,14 @@
+Strategy,Median_Mult,P10_Mult,P90_Mult,CAGR_%,Log_Sharpe,Ruin_Prob_%,End_Purity
+0. Unmoated Cognitive Worker (Standard Labor),0.19,0.11,0.27,-10.6,-4.55,96.3,0.5
+1. Pure Private Vault (K Only -> Echo Chamber),0.02,0.02,0.02,-23.0,-3912023.0,100.0,0.03
+2. Pure Empirical Data (F Only -> Data Graveyard),0.02,0.02,0.02,-23.0,-3912023.0,100.0,0.75
+3. Pure Attention / Influencer (D Only -> Slop Decay),0.02,0.02,0.02,-23.0,-3912023.0,100.0,0.07
+"4. Static License Rentier (L Only, No K/F Engine)",0.02,0.02,0.02,-23.0,-3912023.0,100.0,0.19
+5. Sub-Scale Hardware Buyer (Small W0 Chasing P),0.02,0.02,0.02,-23.0,-3912023.0,100.0,0.17
+"6. Open-Source / Unmoated R&D (K + F, Open=85%)",0.02,0.02,0.02,-23.0,-3912023.0,100.0,0.15
+"7. Silent Hermit Vault (K + F, Open=0%, Zero Proof)",0.02,0.02,0.02,-23.0,-14.01,99.6,0.54
+8. Creator/Market Sovereign Triad (K + F + D + R),22.93,12.37,31.65,23.2,5.46,0.2,0.95
+9. Regulated/Clinical Sovereign Triad (K + F + L + R),36.17,27.43,43.68,27.0,17.28,0.0,0.97
+"10. Kelly-Optimal Fixed Sovereign (u*, theta*)",40.82,31.03,48.99,28.1,14.02,0.0,0.97
+11. Two-Stage Sovereign (Stage 1 K+F+Moat -> Stage 2 P),42.41,24.14,58.98,28.4,8.61,0.0,0.95
+"12. Mega-Cap Infrastructure Baron (W0=20, Owns P + D)",44.98,40.49,49.78,28.9,47.02,0.0,0.99
