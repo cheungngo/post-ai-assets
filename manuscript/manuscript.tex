@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+
+\title{\textbf{After Compute Becomes Cheaper Than Water and Electricity:\\Stochastic Optimal Control, Asymmetric Asset Coupling, and the Two-Tier Theorem in the Post-AI Six-Asset Economy}}
+\author{Post-AI Six-Asset Economy Project\\Computational Economics Working Paper (v3.0)}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When the marginal cost of general-purpose cognitive inference collapses toward zero, markets undergo a structural \emph{re-pricing of scarcity}, shifting from K-shaped divergence to an \emph{i-shaped bifurcation}. We formalize a six-asset post-AI taxonomy---Physical Bottlenecks ($P$), Liability \& Licensure ($L$), Real-World Empirical Feedback Loops ($F$), Private Refined Knowledge ($K$, partitioned into verified signal $K^+$ and unfalsified noise $K^-$), High-Trust Distribution ($D$), and High-Trust Relational Capital ($R$)---as a coupled stochastic dynamical system driven by exponential inference deflation ($c(t) = e^{-\gamma_c t}$) and synthetic noise flooding ($S(t) = e^{\gamma_s t}$). Across $N = 2,500$ Monte Carlo trajectories over 40--60 quarters, Kelly log-wealth optimization, and four macroeconomic stress regimes, we establish five quantitative results: (1) all isolated single-asset strategies suffer $100.0\%$ ruin ($0.02\times$) over 10 years while unmoated cognitive labor compresses to $0.71\times$; (2) the Kelly-optimal asset-light allocation allocates $38.75\%$ to $F$, $30.25\%$ to $K$, $27.11\%$ to $R$, $3.90\%$ to $L$, and $0.00\%$ to $P$, achieving $6.33\times$ ($+20.3\%$ CAGR, $0.0\%$ ruin, $\rho_T = 0.91$); (3) the \textbf{90/10 Two-Tier Split Theorem} reveals a sharp interior openness optimum at $\theta^* = 9.34\%$, bounded by the Silent Hermit Trap ($\theta = 0\% \to 0.05\times$, $87.4\%$ ruin) and scraper distillation collapse ($\theta \ge 40\% \to 0.02\times$, $93.5\%$--$100\%$ ruin); (4) institutional and relational moats ($K+F+L+R$, $3.36\times$) outperform mass distribution ($K+F+D+R$, $1.24\times$) under Hyper-Slop stress; and (5) over 15 years, a \textbf{Two-Stage Sovereign} strategy transitioning surplus capital into physical bottlenecks above Minimum Efficient Scale ($W \ge 5.0 W_0$) surges to $42.41\times$ (P90: $58.98\times$), overtaking pure asset-light compounding ($40.82\times$) and approaching mega-cap infrastructure multiples ($44.98\times$).
+\end{abstract}
+
+\section{Introduction}
+As marginal inference costs fall exponentially toward zero, general analytical synthesis transitions from a biologically scarce human capability into an abundant utility cheaper than water and electricity. While frontier pre-training, energy grids, and global distribution platforms consolidate under hyperscale incumbents, small and mid-sized sovereign actors require a rigorous framework determining which non-dilutable means of production survive and how they must be coupled. Building on the qualitative six-asset framework archived in \texttt{docs/original\_essay\_cantonese.md}, we construct and solve a vectorized stochastic optimal-control model (\texttt{src/post\_ai\_economy/model.py}).
+
+\section{Mathematical Model Formulation}
+Over discrete quarters $t \in \{0, 1, \dots, T\}$, exogenous inference cost decays as $c(t) = e^{-\gamma_c t}$, generating sub-linear compute leverage $\Lambda_c(t) = c(t)^{-0.26}$, while synthetic slop expands as $S(t) = e^{\gamma_s t}$. Each agent controls simplex reinvestment weights $\mathbf{u} \in \Delta^5$ and a public surface exposure ratio $\theta \in [0, 1]$, with quarterly reinvestment capacity $I_t = 0.22 \max(W_t, 0.08)^{0.72}$.
+
+Asset 4 is decomposed into verified signal $K_t^+$ and unfalsified noise $K_t^-$, defining signal purity:
+\begin{equation}
+\rho_t = \frac{K_t^+}{K_t^+ + 1.65 K_t^- + 10^{-6}}.
+\end{equation}
+Empirical falsification bandwidth $F_t$ operates via a Michaelis--Menten filter $\phi(F_t) = F_t / (F_t + 0.38)$, governing both true-positive conjecture yield $p_{\text{true}}(F_t) = 0.12 + 0.85 \phi(F_t)$ and noise purging:
+\begin{align}
+K_{t+1}^+ &= \max\Big(0.01,\; (1 - \delta_{\text{leak}}(\theta, M_t)) K_t^+ + u_K I_t \Lambda_c(t)^{0.46} p_{\text{true}}(F_t) \varepsilon_t^+\Big), \\
+K_{t+1}^- &= \max\Big(0.00,\; (1 - 0.58 \phi(F_t) - 0.04) K_t^- + u_K I_t \Lambda_c(t)^{0.46} (1 - p_{\text{true}}(F_t)) \varepsilon_t^-\Big),
+\end{align}
+where scraper leakage $\delta_{\text{leak}}(\theta, M_t) = \min(0.90, 0.03 + \kappa_{\text{scrape}}\theta^{1.45} + 0.17(1 - M_t))$ is convex in $\theta$ and attenuated by institutional/trust moats $M_t(L_t, D_t, R_t)$. Public proof credibility $\Psi_t = 3.2\,\theta^{0.50}(1-\theta)^{1.30}(K_t^+)^{0.55}\rho_t^{1.50}$ multiplies active distribution ($u_D$) and relational ($u_R$) investment. Physical bottlenecks ($P_t$) face a Minimum Efficient Scale threshold $W_{\text{MES}} = 5.0 W_0$, while licensure ($L_t$) carries stochastic malpractice tail shocks proportional to $(1 - \rho_t)$.
+
+Quarterly enterprise wealth evolves via:
+\begin{equation}
+\Delta W_t = \underbrace{\frac{0.48 \Lambda_c(t)^{0.36} (K_t^+)^{0.48} F_t^{0.44}}{1 + 0.04(K_t^+ + F_t)} \rho_t^{1.35}}_{\text{Cognitive-Empirical Engine}} \cdot G_t(D_t, R_t, L_t, S_t) \cdot \Pi_t(L_t, D_t, R_t) + R_{\text{static}}(L_t) + R_{\text{toll}}(P_t) - C_{\text{burn}} - \xi_{\text{shock}} + \sigma_W \eta_t.
+\end{equation}
+
+\section{Quantitative Results}
+Table~\ref{tab:10yr} summarizes the 10-year Monte Carlo benchmark ($N = 2,500$, \texttt{seed = 42}).
+
+\begin{table}[H]
+\centering
+\caption{10-Year (40-Quarter) Monte Carlo Benchmark Across 13 Strategic Archetypes ($N = 2,500$).}
+\label{tab:10yr}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Strategy Archetype & Median & P10 & P90 & CAGR & Ruin \% & Purity $\rho_T$ \\
+\midrule
+0. Unmoated Cognitive Worker & 0.71$\times$ & 0.65$\times$ & 0.77$\times$ & $-3.3\%$ & 0.0 & 0.50 \\
+1. Pure Private Vault ($K$ Only) & 0.02$\times$ & 0.02$\times$ & 0.02$\times$ & $-32.4\%$ & 100.0 & 0.03 \\
+2. Pure Empirical Data ($F$ Only) & 0.02$\times$ & 0.02$\times$ & 0.02$\times$ & $-32.4\%$ & 100.0 & 0.82 \\
+3. Pure Attention Influencer ($D$ Only) & 0.02$\times$ & 0.02$\times$ & 0.02$\times$ & $-32.4\%$ & 100.0 & 0.09 \\
+4. Static License Rentier ($L$ Only) & 0.02$\times$ & 0.02$\times$ & 0.02$\times$ & $-32.4\%$ & 100.0 & 0.23 \\
+5. Sub-Scale Hardware Buyer ($P$) & 0.02$\times$ & 0.02$\times$ & 0.02$\times$ & $-32.4\%$ & 100.0 & 0.22 \\
+6. Open-Source R\&D ($K+F$, $\theta=85\%$) & 0.02$\times$ & 0.02$\times$ & 0.02$\times$ & $-32.4\%$ & 100.0 & 0.20 \\
+7. Silent Hermit Vault ($\theta=0\%$) & 0.24$\times$ & 0.02$\times$ & 0.58$\times$ & $-13.2\%$ & 60.2 & 0.82 \\
+8. Creator Sovereign Triad ($K+F+D+R$) & 3.50$\times$ & 2.04$\times$ & 5.10$\times$ & $+13.3\%$ & 0.0 & 0.87 \\
+9. Regulated Sovereign Triad ($K+F+L+R$) & 6.26$\times$ & 4.38$\times$ & 8.01$\times$ & $+20.1\%$ & 0.0 & 0.91 \\
+10. Kelly-Optimal Sovereign ($\mathbf{u}^*, \theta^*$) & 6.33$\times$ & 4.25$\times$ & 8.38$\times$ & $+20.3\%$ & 0.0 & 0.91 \\
+11. Two-Stage Sovereign ($\to P$ Lock-In) & 4.53$\times$ & 2.92$\times$ & 6.29$\times$ & $+16.3\%$ & 0.0 & 0.89 \\
+12. Mega-Cap Infra Baron ($W_0=20$) & 14.61$\times$ & 13.33$\times$ & 15.99$\times$ & $+30.8\%$ & 0.0 & 0.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_wealth_trajectories_10yr_15yr.png}
+\caption{10-year i-shaped bifurcation (Panel A) and 15-year Stage-2 physical bottleneck crossover (Panel B).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig2_two_tier_theta_theorem.png}
+\caption{The 90/10 Two-Tier Split Theorem ($\theta^* = 9.34\%$): Silent Hermit Trap vs.\ scraper distillation collapse.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_kelly_portfolio_and_stress.png}
+\caption{Kelly-optimal fixed portfolio weights (Panel A) and 4-regime macroeconomic stress test (Panel B).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig4_purity_vs_wealth_phase_space.png}
+\caption{Phase space of terminal signal purity $\rho_T$ versus 10-year capital compounding.}
+\end{figure}
+
+\section{Critical Stress Tests and Two-Stage Playbook}
+Four structural extensions bound the model's domain of validity: (1) actuarial product insurance can compress standalone licensors into low-margin \emph{liability sponges}; (2) reinforcement-learning self-play can independently rediscover private conjectures in verifiable in-silico domains, reinforcing the necessity of non-simulable empirical interfaces ($F$); (3) AI-agent procurement shifts trust from emotional feeds toward machine-verifiable track records; and (4) accountable agency and verifiable human presence represent orthogonal scarcity dimensions. Practically, small-to-mid sovereign nodes should execute a \textbf{Two-Stage Playbook}: allocate $0\%$ to physical capex while coupling $F$ ($\sim 35$--$40\%$), $K$ ($\sim 30\%$), and $R+L$ ($\sim 30\%$) under a 90/10 Two-Tier disclosure ratio until clearing Minimum Efficient Scale ($W \ge 5.0 W_0$), then recycle $30$--$35\%$ of cash flow into durable physical bottlenecks ($P$), achieving $42.41\times$ over 15 years.
+
+\end{document}

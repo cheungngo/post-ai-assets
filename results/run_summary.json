@@ -1,0 +1,370 @@
+{
+  "kelly_optimal": {
+    "weights_pct": {
+      "Asset 1: Physical (P)": 0.0,
+      "Asset 2: Liability (L)": 3.9,
+      "Asset 3: Feedback (F)": 38.75,
+      "Asset 4: Private Knowledge (K)": 30.25,
+      "Asset 5: Distribution (D)": 0.0,
+      "Asset 6: Relational (R)": 27.11
+    },
+    "theta_star_pct": 9.34,
+    "private_vault_pct": 90.66,
+    "expected_log_w_opt": 1.8309,
+    "optimizer_success": true
+  },
+  "headline_10yr": [
+    {
+      "Strategy": "0. Unmoated Cognitive Worker (Standard Labor)",
+      "Median_Mult": 0.71,
+      "P10_Mult": 0.65,
+      "P90_Mult": 0.77,
+      "CAGR_%": -3.3,
+      "Log_Sharpe": -4.78,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.5
+    },
+    {
+      "Strategy": "1. Pure Private Vault (K Only -> Echo Chamber)",
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Log_Sharpe": -3912023.0,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.03
+    },
+    {
+      "Strategy": "2. Pure Empirical Data (F Only -> Data Graveyard)",
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Log_Sharpe": -3912023.0,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.82
+    },
+    {
+      "Strategy": "3. Pure Attention / Influencer (D Only -> Slop Decay)",
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Log_Sharpe": -3912023.0,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.09
+    },
+    {
+      "Strategy": "4. Static License Rentier (L Only, No K/F Engine)",
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Log_Sharpe": -3912023.0,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.23
+    },
+    {
+      "Strategy": "5. Sub-Scale Hardware Buyer (Small W0 Chasing P)",
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Log_Sharpe": -3912023.0,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.22
+    },
+    {
+      "Strategy": "6. Open-Source / Unmoated R&D (K + F, Open=85%)",
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Log_Sharpe": -3912023.0,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.2
+    },
+    {
+      "Strategy": "7. Silent Hermit Vault (K + F, Open=0%, Zero Proof)",
+      "Median_Mult": 0.24,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.58,
+      "CAGR_%": -13.2,
+      "Log_Sharpe": -1.5,
+      "Ruin_Prob_%": 60.2,
+      "End_Purity": 0.82
+    },
+    {
+      "Strategy": "8. Creator/Market Sovereign Triad (K + F + D + R)",
+      "Median_Mult": 3.5,
+      "P10_Mult": 2.04,
+      "P90_Mult": 5.1,
+      "CAGR_%": 13.3,
+      "Log_Sharpe": 3.09,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.87
+    },
+    {
+      "Strategy": "9. Regulated/Clinical Sovereign Triad (K + F + L + R)",
+      "Median_Mult": 6.26,
+      "P10_Mult": 4.38,
+      "P90_Mult": 8.01,
+      "CAGR_%": 20.1,
+      "Log_Sharpe": 7.15,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.91
+    },
+    {
+      "Strategy": "10. Kelly-Optimal Fixed Sovereign (u*, theta*)",
+      "Median_Mult": 6.33,
+      "P10_Mult": 4.25,
+      "P90_Mult": 8.38,
+      "CAGR_%": 20.3,
+      "Log_Sharpe": 6.26,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.91
+    },
+    {
+      "Strategy": "11. Two-Stage Sovereign (Stage 1 K+F+Moat -> Stage 2 P)",
+      "Median_Mult": 4.53,
+      "P10_Mult": 2.92,
+      "P90_Mult": 6.29,
+      "CAGR_%": 16.3,
+      "Log_Sharpe": 4.56,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.89
+    },
+    {
+      "Strategy": "12. Mega-Cap Infrastructure Baron (W0=20, Owns P + D)",
+      "Median_Mult": 14.61,
+      "P10_Mult": 13.33,
+      "P90_Mult": 15.99,
+      "CAGR_%": 30.8,
+      "Log_Sharpe": 37.14,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.98
+    }
+  ],
+  "headline_15yr_top6": [
+    {
+      "Strategy": "7. Silent Hermit Vault (K + F, Open=0%, Zero Proof)",
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -23.0,
+      "Log_Sharpe": -14.01,
+      "Ruin_Prob_%": 99.6,
+      "End_Purity": 0.54
+    },
+    {
+      "Strategy": "8. Creator/Market Sovereign Triad (K + F + D + R)",
+      "Median_Mult": 22.93,
+      "P10_Mult": 12.37,
+      "P90_Mult": 31.65,
+      "CAGR_%": 23.2,
+      "Log_Sharpe": 5.46,
+      "Ruin_Prob_%": 0.2,
+      "End_Purity": 0.95
+    },
+    {
+      "Strategy": "9. Regulated/Clinical Sovereign Triad (K + F + L + R)",
+      "Median_Mult": 36.17,
+      "P10_Mult": 27.43,
+      "P90_Mult": 43.68,
+      "CAGR_%": 27.0,
+      "Log_Sharpe": 17.28,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.97
+    },
+    {
+      "Strategy": "10. Kelly-Optimal Fixed Sovereign (u*, theta*)",
+      "Median_Mult": 40.82,
+      "P10_Mult": 31.03,
+      "P90_Mult": 48.99,
+      "CAGR_%": 28.1,
+      "Log_Sharpe": 14.02,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.97
+    },
+    {
+      "Strategy": "11. Two-Stage Sovereign (Stage 1 K+F+Moat -> Stage 2 P)",
+      "Median_Mult": 42.41,
+      "P10_Mult": 24.14,
+      "P90_Mult": 58.98,
+      "CAGR_%": 28.4,
+      "Log_Sharpe": 8.61,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.95
+    },
+    {
+      "Strategy": "12. Mega-Cap Infrastructure Baron (W0=20, Owns P + D)",
+      "Median_Mult": 44.98,
+      "P10_Mult": 40.49,
+      "P90_Mult": 49.78,
+      "CAGR_%": 28.9,
+      "Log_Sharpe": 47.02,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.99
+    }
+  ],
+  "theta_sweep": [
+    {
+      "Theta_Public_Pct": 0.0,
+      "Median_Mult": 0.05,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.34,
+      "CAGR_%": -25.6,
+      "Ruin_Prob_%": 87.4,
+      "End_Purity": 0.79
+    },
+    {
+      "Theta_Public_Pct": 3.0,
+      "Median_Mult": 4.15,
+      "P10_Mult": 2.53,
+      "P90_Mult": 5.84,
+      "CAGR_%": 15.3,
+      "Ruin_Prob_%": 0.1,
+      "End_Purity": 0.9
+    },
+    {
+      "Theta_Public_Pct": 6.0,
+      "Median_Mult": 5.86,
+      "P10_Mult": 3.89,
+      "P90_Mult": 7.83,
+      "CAGR_%": 19.3,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.91
+    },
+    {
+      "Theta_Public_Pct": 9.3,
+      "Median_Mult": 6.33,
+      "P10_Mult": 4.25,
+      "P90_Mult": 8.38,
+      "CAGR_%": 20.3,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.91
+    },
+    {
+      "Theta_Public_Pct": 12.0,
+      "Median_Mult": 6.13,
+      "P10_Mult": 4.03,
+      "P90_Mult": 8.15,
+      "CAGR_%": 19.9,
+      "Ruin_Prob_%": 0.0,
+      "End_Purity": 0.91
+    },
+    {
+      "Theta_Public_Pct": 18.0,
+      "Median_Mult": 4.61,
+      "P10_Mult": 2.79,
+      "P90_Mult": 6.51,
+      "CAGR_%": 16.5,
+      "Ruin_Prob_%": 0.1,
+      "End_Purity": 0.89
+    },
+    {
+      "Theta_Public_Pct": 25.0,
+      "Median_Mult": 2.36,
+      "P10_Mult": 1.05,
+      "P90_Mult": 3.91,
+      "CAGR_%": 9.0,
+      "Ruin_Prob_%": 1.4,
+      "End_Purity": 0.83
+    },
+    {
+      "Theta_Public_Pct": 40.0,
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.21,
+      "CAGR_%": -32.4,
+      "Ruin_Prob_%": 93.5,
+      "End_Purity": 0.54
+    },
+    {
+      "Theta_Public_Pct": 65.0,
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.25
+    },
+    {
+      "Theta_Public_Pct": 85.0,
+      "Median_Mult": 0.02,
+      "P10_Mult": 0.02,
+      "P90_Mult": 0.02,
+      "CAGR_%": -32.4,
+      "Ruin_Prob_%": 100.0,
+      "End_Purity": 0.19
+    }
+  ],
+  "regime_stress": [
+    {
+      "Strategy": "7. Silent Hermit Vault (K + F, Open=0%, Zero Proof)",
+      "baseline_Mult": 0.25,
+      "baseline_Ruin_%": 57.8,
+      "hyper_slop_Mult": 0.02,
+      "hyper_slop_Ruin_%": 97.1,
+      "deregulation_Mult": 0.02,
+      "deregulation_Ruin_%": 99.9,
+      "extreme_compute_Mult": 0.58,
+      "extreme_compute_Ruin_%": 21.1
+    },
+    {
+      "Strategy": "8. Creator/Market Sovereign Triad (K + F + D + R)",
+      "baseline_Mult": 3.56,
+      "baseline_Ruin_%": 0.1,
+      "hyper_slop_Mult": 1.24,
+      "hyper_slop_Ruin_%": 5.6,
+      "deregulation_Mult": 3.07,
+      "deregulation_Ruin_%": 0.2,
+      "extreme_compute_Mult": 7.52,
+      "extreme_compute_Ruin_%": 0.0
+    },
+    {
+      "Strategy": "9. Regulated/Clinical Sovereign Triad (K + F + L + R)",
+      "baseline_Mult": 6.33,
+      "baseline_Ruin_%": 0.0,
+      "hyper_slop_Mult": 3.36,
+      "hyper_slop_Ruin_%": 0.1,
+      "deregulation_Mult": 3.79,
+      "deregulation_Ruin_%": 0.1,
+      "extreme_compute_Mult": 11.32,
+      "extreme_compute_Ruin_%": 0.0
+    },
+    {
+      "Strategy": "10. Kelly-Optimal Fixed Sovereign (u*, theta*)",
+      "baseline_Mult": 6.45,
+      "baseline_Ruin_%": 0.0,
+      "hyper_slop_Mult": 3.48,
+      "hyper_slop_Ruin_%": 0.2,
+      "deregulation_Mult": 4.62,
+      "deregulation_Ruin_%": 0.1,
+      "extreme_compute_Mult": 12.28,
+      "extreme_compute_Ruin_%": 0.0
+    },
+    {
+      "Strategy": "11. Two-Stage Sovereign (Stage 1 K+F+Moat -> Stage 2 P)",
+      "baseline_Mult": 4.62,
+      "baseline_Ruin_%": 0.0,
+      "hyper_slop_Mult": 2.22,
+      "hyper_slop_Ruin_%": 0.3,
+      "deregulation_Mult": 2.78,
+      "deregulation_Ruin_%": 0.2,
+      "extreme_compute_Mult": 9.42,
+      "extreme_compute_Ruin_%": 0.0
+    },
+    {
+      "Strategy": "12. Mega-Cap Infrastructure Baron (W0=20, Owns P + D)",
+      "baseline_Mult": 14.64,
+      "baseline_Ruin_%": 0.0,
+      "hyper_slop_Mult": 14.6,
+      "hyper_slop_Ruin_%": 0.0,
+      "deregulation_Mult": 14.67,
+      "deregulation_Ruin_%": 0.0,
+      "extreme_compute_Mult": 20.46,
+      "extreme_compute_Ruin_%": 0.0
+    }
+  ]
+}

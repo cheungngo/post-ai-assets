@@ -1,0 +1,14 @@
+{
+  "weights_pct": {
+    "Asset 1: Physical (P)": 0.0,
+    "Asset 2: Liability (L)": 3.9,
+    "Asset 3: Feedback (F)": 38.75,
+    "Asset 4: Private Knowledge (K)": 30.25,
+    "Asset 5: Distribution (D)": 0.0,
+    "Asset 6: Relational (R)": 27.11
+  },
+  "theta_star_pct": 9.34,
+  "private_vault_pct": 90.66,
+  "expected_log_w_opt": 1.8309,
+  "optimizer_success": true
+}
