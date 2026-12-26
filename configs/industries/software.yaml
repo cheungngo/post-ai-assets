@@ -1,0 +1,14 @@
+model_family: model_d_decomposed
+regime_name: software
+description: 'AI-enabled software: fast knowledge leakage, high compute leverage,
+  low licensure moat.'
+regime_overrides:
+  gamma_c: 0.13
+  gamma_s: 0.085
+  leak_open_coeff: 0.65
+  l_erosion: 0.1
+config_overrides:
+  r_bandwidth_sat: 0.08
+  p_lead_quarters: 0
+  engine_scale: 1.98
+  d_owned_invest_share: 0.75

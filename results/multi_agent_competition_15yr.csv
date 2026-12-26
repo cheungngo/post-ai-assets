@@ -1,0 +1,12 @@
+Ecology,Group,Firm_Count,Median_Mult,CE_Mult,P10_Mult,P90_Mult,Bankruptcy_%,Group_Revenue_Share_%
+Heterogeneous_Ecology,1_OpenSource_85%,4,0.02,0.02,0.02,0.02,100.0,0.0
+Heterogeneous_Ecology,2_SilentHermit_0%,4,0.02,0.02,0.02,0.02,100.0,0.0
+Heterogeneous_Ecology,3_EqualWeight,4,0.02,0.02,0.02,0.02,100.0,0.0
+Heterogeneous_Ecology,4_CreatorTriad,4,29.859,28.117,21.682,35.653,0.06,10.19
+Heterogeneous_Ecology,5_RegulatedTriad,4,28.677,27.518,21.888,33.489,0.0,9.62
+Heterogeneous_Ecology,6_FixedKelly,2,33.675,33.432,29.172,38.263,0.0,5.18
+Heterogeneous_Ecology,7_OptTwoStage,2,380.774,359.157,252.336,486.853,0.0,75.01
+All_Kelly_Crowding,All_Kelly_Clones,24,11.593,9.169,4.963,16.265,1.12,100.0
+Crowded_Market_With_Defectors,1_Crowded_Kelly_Clones,20,12.933,10.597,6.157,17.687,0.73,37.17
+Crowded_Market_With_Defectors,2_Premature_Physical_M3,2,1.246,0.671,0.02,2.1,11.12,0.49
+Crowded_Market_With_Defectors,3_Scaled_Physical_Defector_M5,2,206.858,121.004,20.763,343.593,1.25,62.34

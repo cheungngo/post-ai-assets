@@ -1,0 +1,115 @@
+{
+  "kelly_40q": {
+    "allocation": {
+      "P": 0.0,
+      "L": 0.0,
+      "F": 0.449204136882612,
+      "K": 0.2673067858491272,
+      "D": 0.0,
+      "R": 0.2834890772682609,
+      "theta": 0.10176093379254438
+    },
+    "diagnostics": {
+      "success": true,
+      "algorithm": "Powell (multi-start + zero-pruning)",
+      "n_starts": 6,
+      "best_start_name": "equal_weight",
+      "iterations": 19,
+      "function_evaluations": 1472,
+      "objective_expected_log_w": 3.527329094444312,
+      "certainty_equivalent_mult": 34.032947327475036,
+      "tolerance": 1e-05,
+      "termination_reason": "Optimization terminated successfully.",
+      "weight_std_across_starts": {
+        "Asset 1: Physical (P)": 17.812,
+        "Asset 2: Liability/Licensure (L)": 2.411,
+        "Asset 3: Empirical Feedback (F)": 11.377,
+        "Asset 4: Private Knowledge (K)": 4.597,
+        "Asset 5: Distribution (D)": 1.462,
+        "Asset 6: Relational Capital (R)": 5.711
+      },
+      "theta_std_across_starts": 0.65,
+      "horizon_quarters": 40,
+      "model_family": "model_a_canonical"
+    }
+  },
+  "kelly_60q": {
+    "allocation": {
+      "P": 0.0012337861576399527,
+      "L": 2.1187392391225772e-33,
+      "F": 0.4337521443970962,
+      "K": 0.28045179747763294,
+      "D": 8.921808454004523e-34,
+      "R": 0.28456227196763095,
+      "theta": 0.1016852918732696
+    },
+    "diagnostics": {
+      "success": true,
+      "algorithm": "Powell (multi-start + zero-pruning)",
+      "n_starts": 6,
+      "best_start_name": "equal_weight",
+      "iterations": 23,
+      "function_evaluations": 2825,
+      "objective_expected_log_w": 5.362343445882342,
+      "certainty_equivalent_mult": 213.22404042082348,
+      "tolerance": 1e-05,
+      "termination_reason": "Optimization terminated successfully.",
+      "weight_std_across_starts": {
+        "Asset 1: Physical (P)": 17.763,
+        "Asset 2: Liability/Licensure (L)": 2.411,
+        "Asset 3: Empirical Feedback (F)": 10.748,
+        "Asset 4: Private Knowledge (K)": 5.111,
+        "Asset 5: Distribution (D)": 1.462,
+        "Asset 6: Relational Capital (R)": 5.783
+      },
+      "theta_std_across_starts": 0.643,
+      "horizon_quarters": 60,
+      "model_family": "model_a_canonical"
+    }
+  },
+  "optimized_two_stage_60q": {
+    "switch_threshold_M": 14.999,
+    "stage1_allocation": {
+      "P": 0.0,
+      "L": 0.0,
+      "F": 0.449204136882612,
+      "K": 0.2673067858491272,
+      "D": 0.0,
+      "R": 0.2834890772682609,
+      "theta": 0.10212130766963433
+    },
+    "stage2_allocation": {
+      "P": 0.7906481522997026,
+      "L": 7.866701937276258e-35,
+      "F": 0.08245108699204143,
+      "K": 0.08627292654672997,
+      "D": 1.5882597292378957e-35,
+      "R": 0.040627834161526155,
+      "theta": 0.08186015908097566
+    },
+    "expected_log_w_opt_60q": 6.0697,
+    "ce_mult_opt_60q": 432.5329,
+    "optimizer_success": true
+  },
+  "robust_maximin_40q": {
+    "regimes_considered": [
+      "baseline",
+      "hyper_slop",
+      "deregulation",
+      "demand_recession",
+      "combined_crisis"
+    ],
+    "worst_case_expected_log_w": -3.912,
+    "worst_case_ce_mult": 0.02,
+    "allocation": {
+      "P": 0.006024601959978801,
+      "L": 0.1477987295087441,
+      "F": 0.29763009170893,
+      "K": 0.2693068437117141,
+      "D": 0.00993288939891873,
+      "R": 0.2693068437117141,
+      "theta": 0.09112296101485616
+    },
+    "optimizer_success": true
+  }
+}

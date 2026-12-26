@@ -1,0 +1,14 @@
+model_family: model_d_decomposed
+regime_name: digital_media
+description: 'Publishing/creators: severe synthetic slop flood, high rented-platform
+  churn, low licensure.'
+regime_overrides:
+  gamma_c: 0.11
+  gamma_s: 0.12
+  leak_open_coeff: 0.72
+  l_erosion: 0.12
+  d_erosion_add: 0.04
+config_overrides:
+  r_bandwidth_sat: 0.08
+  p_lead_quarters: 0
+  d_owned_invest_share: 0.5

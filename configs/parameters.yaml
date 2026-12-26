@@ -1,0 +1,87 @@
+# Parameter Provenance Registry — Post-AI Six-Asset Economy v4.0
+version: "4.0.0"
+parameters:
+  gamma_c:
+    baseline: 0.10
+    unit: "quarterly_exponential_rate"
+    status: "calibrated_to_literature"
+    source: "Historical LLM inference cost deflation (~33% annualized conservative floor)"
+    range: [0.03, 0.20]
+    validation_status: "partially_grounded"
+  gamma_s:
+    baseline: 0.065
+    unit: "quarterly_exponential_rate"
+    status: "exploratory_assumption"
+    source: "Author calibration of synthetic content volume growth"
+    range: [0.01, 0.15]
+    validation_status: "unvalidated"
+  eta_compute:
+    baseline: 0.26
+    unit: "dimensionless_elasticity"
+    status: "exploratory_assumption"
+    source: "Sub-linear compute-to-output leverage elasticity"
+    range: [0.08, 0.50]
+    validation_status: "unvalidated"
+  leak_open_coeff:
+    baseline: 0.48
+    unit: "quarterly_leakage_rate"
+    status: "exploratory_assumption"
+    source: "Author calibration of scraper/distillation erosion at full exposure"
+    range: [0.05, 0.90]
+    validation_status: "unvalidated"
+  l_erosion:
+    baseline: 0.055
+    unit: "quarterly_depreciation_rate"
+    status: "exploratory_assumption"
+    source: "Institutional and regulatory moat decay"
+    range: [0.01, 0.15]
+    validation_status: "unvalidated"
+  reinvest_rate:
+    baseline: 0.22
+    unit: "capital_reinvestment_scale"
+    status: "calibrated_to_cashflow"
+    source: "Target quarterly reinvestment cap bounded by earned OCF and WC floor"
+    range: [0.08, 0.40]
+    validation_status: "cashflow_consistent"
+  reinvest_exp:
+    baseline: 0.72
+    unit: "dimensionless_exponent"
+    status: "exploratory_assumption"
+    source: "Sub-linear reinvestment scaling with enterprise value"
+    range: [0.45, 0.95]
+    validation_status: "unvalidated"
+  F_half:
+    baseline: 0.38
+    unit: "asset_stock_units"
+    status: "exploratory_assumption"
+    source: "Michaelis-Menten half-saturation for empirical falsification filter"
+    range: [0.12, 0.90]
+    validation_status: "high_sensitivity_unvalidated"
+  noise_penalty:
+    baseline: 1.65
+    unit: "dimensionless_multiplier"
+    status: "exploratory_assumption"
+    source: "Asymmetric penalty of contaminated knowledge K_noise on signal purity"
+    range: [0.60, 2.80]
+    validation_status: "high_sensitivity_unvalidated"
+  mes_threshold:
+    baseline: 5.0
+    unit: "normalized_enterprise_value"
+    status: "exploratory_assumption"
+    source: "Minimum Efficient Scale for physical bottleneck tolls (absolute or relative)"
+    range: [2.0, 12.0]
+    validation_status: "sensitivity_tested"
+  engine_scale:
+    baseline: 1.88
+    unit: "revenue_multiplier"
+    status: "calibrated_to_cashflow"
+    source: "v4.0 cash-flow-consistent gross operating margin scale (replaces unbilled v3 0.48)"
+    range: [1.40, 2.40]
+    validation_status: "cashflow_consistent"
+  working_capital_floor:
+    baseline: 0.25
+    unit: "fraction_of_W0"
+    status: "corporate_finance_standard"
+    source: "Minimum liquidity buffer (max(0.25*W0, 2.5*opex)) protecting against noise insolvency"
+    range: [0.10, 0.50]
+    validation_status: "accounting_invariant"

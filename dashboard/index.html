@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-AI Economy Lab v5.0 — Interactive Simulator</title>
+<style>
+  :root { --bg: #F8FAFC; --panel: #FFFFFF; --ink: #0F172A; --mute: #475569; --border: #CBD5E1; --teal: #0F766E; --cobalt: #1D4ED8; --crimson: #B91C1C; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); padding: 24px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 22px; }
+  .note { font-size: 13px; color: var(--mute); }
+  .layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .control { margin-bottom: 10px; }
+  .control label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  input[type=range] { width: 100%; }
+  select, button { padding: 8px 12px; font-size: 13px; border-radius: 6px; border: 1px solid var(--border); }
+  button.primary { background: var(--cobalt); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .kpi .lbl { font-size: 12px; color: var(--mute); }
+  .kpi .val { font-size: 22px; font-weight: 700; margin-top: 4px; font-family: monospace; }
+  canvas { width: 100%; height: 340px; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>POST-AI ECONOMY LAB (v5.0 Interactive Client-Side Simulator)</h1>
+  <span class="note">Model-derived exploratory sandbox · Explicit cash-flow accounting</span>
+</header>
+<div class="layout">
+  <div class="card">
+    <div class="control">
+      <label>Preset Strategy</label>
+      <select id="preset" style="width:100%">
+        <option value="kelly">v5.0 Fixed Kelly (45% F / 26% K / 29% R, θ=10%)</option>
+        <option value="regulated">Regulated Triad (18% L / 34% F / 28% K / 15% R)</option>
+        <option value="creator">Creator Triad (34% F / 28% K / 22% D / 14% R)</option>
+        <option value="equal">Naive Equal-Weight (1/6 each, θ=10%)</option>
+        <option value="opensource">Open-Source 85% (44% F / 44% K, θ=85%)</option>
+      </select>
+    </div>
+    <div class="control"><label><span>Horizon (Years)</span><span id="v_yr">10</span></label><input id="yr" type="range" min="5" max="15" step="1" value="10"></div>
+    <div class="control"><label><span>Public Openness θ (%)</span><span id="v_th">10</span></label><input id="th" type="range" min="0" max="85" step="1" value="10"></div>
+    <div class="control"><label><span>Inference Deflation γ_c</span><span id="v_gc">0.10</span></label><input id="gc" type="range" min="0.00" max="0.20" step="0.01" value="0.10"></div>
+    <div class="control"><label><span>Slop Growth γ_s</span><span id="v_gs">0.065</span></label><input id="gs" type="range" min="0.01" max="0.15" step="0.005" value="0.065"></div>
+    <hr>
+    <div class="control"><label><span>P (Physical)</span><span id="v_p">0%</span></label><input id="wp" type="range" min="0" max="100" value="0"></div>
+    <div class="control"><label><span>L (Licensure)</span><span id="v_l">0%</span></label><input id="wl" type="range" min="0" max="100" value="0"></div>
+    <div class="control"><label><span>F (Feedback)</span><span id="v_f">45%</span></label><input id="wf" type="range" min="0" max="100" value="45"></div>
+    <div class="control"><label><span>K (Knowledge)</span><span id="v_k">26%</span></label><input id="wk" type="range" min="0" max="100" value="26"></div>
+    <div class="control"><label><span>D (Distribution)</span><span id="v_d">0%</span></label><input id="wd" type="range" min="0" max="100" value="0"></div>
+    <div class="control"><label><span>R (Relational)</span><span id="v_r">29%</span></label><input id="wr" type="range" min="0" max="100" value="29"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="primary" id="runBtn" style="flex:1">Simulate (N=400)</button>
+      <button id="expBtn">Export JSON</button>
+    </div>
+  </div>
+  <div>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Median EV Multiplier</div><div class="val" id="k_med">--</div></div>
+      <div class="kpi"><div class="lbl">Certainty-Equiv (CE)</div><div class="val" id="k_ce">--</div></div>
+      <div class="kpi"><div class="lbl">Absorbing Bankruptcy</div><div class="val" id="k_bkr">--</div></div>
+      <div class="kpi"><div class="lbl">End Signal Purity</div><div class="val" id="k_pur">--</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Enterprise Value Fan Chart (Median & P10–P90 Band, Normalized V_t / V_0)</div>
+      <canvas id="chart" width="800" height="340"></canvas>
+      <p class="note" style="margin-top:10px;">Weights are normalized onto the 6-asset simplex automatically. For full 50,000-trajectory reproducible experiments, run <code>python3 scripts/run_all.py</code> or <code>postai</code> CLI.</p>
+    </div>
+  </div>
+</div>
+<script>
+let lastResult = null;
+function randn() {
+  let u = 0, v = 0;
+  while (u === 0) u = Math.random();
+  while (v === 0) v = Math.random();
+  return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+}
+function getNormalizedWeights() {
+  const ids = ["wp","wl","wf","wk","wd","wr"];
+  let raw = ids.map(id => parseFloat(document.getElementById(id).value));
+  let s = raw.reduce((a,b)=>a+b, 0) || 1;
+  return raw.map(v => v / s);
+}
+function updateLabels() {
+  const w = getNormalizedWeights();
+  ["v_p","v_l","v_f","v_k","v_d","v_r"].forEach((id,i) => {
+    document.getElementById(id).textContent = Math.round(w[i]*100) + "%";
+  });
+  document.getElementById("v_yr").textContent = document.getElementById("yr").value;
+  document.getElementById("v_th").textContent = document.getElementById("th").value;
+  document.getElementById("v_gc").textContent = parseFloat(document.getElementById("gc").value).toFixed(2);
+  document.getElementById("v_gs").textContent = parseFloat(document.getElementById("gs").value).toFixed(3);
+}
+document.getElementById("preset").addEventListener("change", (e) => {
+  const map = {
+    kelly: [0,0,45,26,0,29,10],
+    regulated: [0,18,34,28,5,15,11],
+    creator: [0,2,34,28,22,14,12],
+    equal: [17,17,17,17,16,16,10],
+    opensource: [0,2,44,44,5,5,85]
+  }[e.target.value];
+  ["wp","wl","wf","wk","wd","wr","th"].forEach((id,i) => document.getElementById(id).value = map[i]);
+  updateLabels();
+  runSim();
+});
+["yr","th","gc","gs","wp","wl","wf","wk","wd","wr"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateLabels);
+});
+function runSim() {
+  const w = getNormalizedWeights();
+  const [uP,uL,uF,uK,uD,uR] = w;
+  const theta = parseFloat(document.getElementById("th").value) / 100.0;
+  const T = parseInt(document.getElementById("yr").value) * 4;
+  const gc = parseFloat(document.getElementById("gc").value);
+  const gs = parseFloat(document.getElementById("gs").value);
+  const N = 400;
+  const paths = Array.from({length: N}, () => new Float64Array(T+1));
+  let bkrCount = 0, purSum = 0, logSum = 0;
+  const initEV = 1.0 + 0.20*0.28 + 0.22*0.35 + 0.25*0.35 + 0.15*0.24 + 0.22*0.23;
+
+  for (let i = 0; i < N; i++) {
+    let cash = 1.0, P = 0.0, L = 0.28, F = 0.35, Kt = 0.35, Kn = 0.05, D = 0.24, R = 0.23;
+    let ev = initEV, dead = false, purity = Kt / (Kt + 1.65*Kn + 1e-6);
+    paths[i][0] = 1.0;
+    for (let t = 1; t <= T; t++) {
+      if (!dead) {
+        const comp = Math.pow(Math.exp(gc * t), 0.26);
+        const slop = Math.exp(gs * t);
+        const fals = F / (F + 0.38);
+        purity = Kt / (Kt + 1.65*Kn + 1e-6);
+        const engine = 1.88 * Math.pow(comp, 0.36) * Math.pow(Kt, 0.48) * Math.pow(F, 0.44) / (1 + 0.04*(Kt+F)) * Math.pow(purity, 1.35);
+        const tnum = 1.10*D + 1.25*R + 0.15*L;
+        const tgate = tnum / (tnum + 0.35*Math.pow(slop, 0.36));
+        const mnum = 1.15*L + 0.85*D + 1.05*R;
+        const mmarg = 0.14 + 0.86*(mnum / (0.65 + mnum));
+        const pScale = 0.15 + 0.85 / (1 + Math.exp(-1.2*(ev - 5.0)));
+        const rev = engine*tgate*mmarg + 0.058*Math.pow(L,0.6)*Math.exp(-0.028*t) + 0.28*pScale*Math.pow(P,0.95)*Math.pow(comp,0.54);
+        const opex = 0.038 + 0.033*F + 0.030*P + 0.019*D + 0.017*L + 0.012*R;
+        const shock = (Math.random() < 0.10*Math.pow(1-purity, 1.25)) ? (0.14 + 0.25*Math.min(L,1.5))*ev*(1-purity) : 0;
+        const noise = randn() * 0.022 * Math.max(ev, 0.15);
+        const wcFloor = Math.max(0.25, 2.5*opex);
+        const preCash = cash + rev + noise - opex - shock;
+        const ocf = Math.max(0, rev - opex);
+        const reinvTarget = 0.22 * Math.pow(Math.max(ev, 0.08), 0.72);
+        const reinv = Math.min(reinvTarget, Math.max(0, preCash - wcFloor), 0.78*ocf + 0.17*Math.max(0, cash - wcFloor));
+        cash = preCash - reinv;
+        const rawK = uK * reinv * Math.pow(comp, 0.46);
+        const pTrue = 0.12 + 0.85*fals;
+        const mShield = (1.10*L + 1.05*R + 0.80*D) / (0.75 + 1.10*L + 1.05*R + 0.80*D);
+        const kLeak = Math.min(0.90, 0.03 + 0.48*Math.pow(theta, 1.45) + 0.17*(1 - mShield));
+        Kt = Math.max(0.01, Kt*(1 - kLeak) + rawK*pTrue*Math.exp(0.10*randn()));
+        Kn = Math.max(0.0, Kn*(1 - 0.58*fals - 0.04) + rawK*(1 - pTrue)*Math.exp(0.12*randn()));
+        F = Math.max(0.01, 0.91*F + 1.05*uF*reinv);
+        const cred = 3.2 * Math.pow(theta, 0.5) * Math.pow(1-theta, 1.3) * Math.pow(Kt, 0.55) * Math.pow(purity, 1.5);
+        const repEr = 0.22*(1-purity)*(0.2+theta);
+        const sDec = 0.055 + 0.055*(slop/(slop+5));
+        D = Math.max(0.01, D*Math.max(0.1, 1 - sDec - repEr) + uD*reinv*(0.25/(1+0.4*Math.log(1+slop)) + 1.85*cred) + 0.025*cred);
+        R = Math.max(0.01, R*Math.max(0.1, 0.93 - 0.5*repEr) + uR*reinv*(0.22 + 1.75*cred) + 0.02*cred*(0.8 + 0.25*Math.min(L,2)));
+        L = Math.max(0.01, L*(1 - 0.055) + 0.96*uL*reinv);
+        const pDep = 0.20 - 0.16*((pScale - 0.15)/0.85);
+        const pBld = 0.20 + 0.85*((pScale - 0.15)/0.85);
+        P = Math.max(0, P*(1 - pDep) + uP*reinv*pBld);
+        ev = cash + 0.45*P + 0.20*L + 0.22*F + 0.25*Kt + 0.15*D + 0.22*R;
+        if (cash <= 0 || ev <= 0.05*initEV) { dead = true; ev = 0.02*initEV; }
+      }
+      paths[i][t] = ev / initEV;
+    }
+    if (dead) bkrCount++;
+    purSum += purity;
+    logSum += Math.log(Math.max(paths[i][T], 1e-4));
+  }
+  const p10 = [], p50 = [], p90 = [];
+  for (let t = 0; t <= T; t++) {
+    const col = paths.map(p => p[t]).sort((a,b)=>a-b);
+    p10.push(col[Math.floor(0.10*N)]);
+    p50.push(col[Math.floor(0.50*N)]);
+    p90.push(col[Math.floor(0.90*N)]);
+  }
+  const ce = Math.exp(logSum / N);
+  document.getElementById("k_med").textContent = p50[T].toFixed(2) + "x";
+  document.getElementById("k_ce").textContent = ce.toFixed(2) + "x";
+  document.getElementById("k_bkr").textContent = (100*bkrCount/N).toFixed(1) + "%";
+  document.getElementById("k_pur").textContent = (purSum/N).toFixed(2);
+  lastResult = { weights: w, theta, years: T/4, median: p50[T], ce, bankruptcy_pct: 100*bkrCount/N };
+  drawChart(p10, p50, p90, T);
+}
+function drawChart(p10, p50, p90, T) {
+  const c = document.getElementById("chart");
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  const padL = 56, padR = 24, padT = 20, padB = 36;
+  const W = c.width - padL - padR, H = c.height - padT - padB;
+  const maxY = Math.max(2.0, ...p90) * 1.05;
+  const xOf = t => padL + (t / T) * W;
+  const yOf = v => padT + H - (v / maxY) * H;
+  ctx.strokeStyle = "#E2E8F0"; ctx.fillStyle = "#475569"; ctx.font = "12px monospace";
+  for (let k = 0; k <= 4; k++) {
+    const val = (maxY * k) / 4;
+    const y = yOf(val);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL+W, y); ctx.stroke();
+    ctx.fillText(val.toFixed(1) + "x", 6, y + 4);
+  }
+  ctx.beginPath();
+  for (let t = 0; t <= T; t++) ctx.lineTo(xOf(t), yOf(p90[t]));
+  for (let t = T; t >= 0; t--) ctx.lineTo(xOf(t), yOf(p10[t]));
+  ctx.closePath();
+  ctx.fillStyle = "rgba(29, 78, 216, 0.15)"; ctx.fill();
+  ctx.beginPath();
+  for (let t = 0; t <= T; t++) { const x = xOf(t), y = yOf(p50[t]); t===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y); }
+  ctx.strokeStyle = "#1D4ED8"; ctx.lineWidth = 2.5; ctx.stroke();
+}
+document.getElementById("runBtn").addEventListener("click", runSim);
+document.getElementById("expBtn").addEventListener("click", () => {
+  if (!lastResult) return;
+  const blob = new Blob([JSON.stringify(lastResult, null, 2)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "postai_sim_export.json"; a.click();
+});
+updateLabels(); runSim();
+</script>
+</body>
+</html>

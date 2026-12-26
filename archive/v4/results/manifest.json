@@ -1,0 +1,26 @@
+{
+  "model_version": "4.0.0",
+  "generated_at_utc": "2026-12-26T14:15:09.180836+00:00",
+  "git_commit": "0dec579",
+  "python_version": "3.11.2",
+  "numpy_version": "2.1.3",
+  "pandas_version": "2.2.3",
+  "config_hash": "c657c63617f70011",
+  "simulation_seed": 42,
+  "optimization_seeds": [
+    101,
+    102
+  ],
+  "max_accounting_residual": 0.0,
+  "accounting_ledger_kelly_10yr": {
+    "Initial_Cash": 1.0,
+    "Initial_EV": 1.3071,
+    "Cum_Revenue_Median": 76.57294050375972,
+    "Cum_Opex_Median": 5.652255596484146,
+    "Cum_Reinvest_Median": 32.14340072963252,
+    "Cum_Shock_Median": 0.0,
+    "Final_Cash_Median": 39.62541138127652,
+    "Final_Asset_Value_Median": 7.547937111126285,
+    "Final_EV_Median": 47.224481618567296
+  }
+}

@@ -1,16 +1,39 @@
-"""Post-AI Six-Asset Economy: Stochastic Optimal Control & Monte Carlo Simulation."""
+"""Post-AI Six-Asset Economy v5.0 — Complete Micro-Founded, Competitive & Empirically Benchmarked Computational Economics Laboratory."""
 
-from .model import simulate_v3, ModelConfig, REGIME_PRESETS
-from .archetypes import BALANCED_START, get_archetypes
-from .optimization import optimize_kelly_portfolio, run_theta_sweep, run_regime_stress_test
+from .types import (
+    ASSET_KEYS,
+    ASSET_LABELS,
+    Allocation,
+    ModelConfig,
+    REGIME_LIBRARY,
+    RegimeConfig,
+    SimulationResult,
+    get_model_family_config,
+    load_yaml_scenario,
+)
+from .policies import AdaptivePolicy, EqualWeightPolicy, FixedPolicy, Policy, TwoStagePolicy
+from .model import compute_mes_threshold, simulate_v3, simulate_v4, simulate_v5
+
+__version__ = "5.0.0"
 
 __all__ = [
-    "simulate_v3",
+    "__version__",
+    "ASSET_KEYS",
+    "ASSET_LABELS",
+    "Allocation",
     "ModelConfig",
-    "REGIME_PRESETS",
-    "BALANCED_START",
-    "get_archetypes",
-    "optimize_kelly_portfolio",
-    "run_theta_sweep",
-    "run_regime_stress_test",
+    "RegimeConfig",
+    "REGIME_LIBRARY",
+    "SimulationResult",
+    "get_model_family_config",
+    "load_yaml_scenario",
+    "Policy",
+    "FixedPolicy",
+    "EqualWeightPolicy",
+    "TwoStagePolicy",
+    "AdaptivePolicy",
+    "compute_mes_threshold",
+    "simulate_v5",
+    "simulate_v4",
+    "simulate_v3",
 ]

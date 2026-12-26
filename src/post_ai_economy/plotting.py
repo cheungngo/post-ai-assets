@@ -1,277 +1,404 @@
-"""Publication-grade matplotlib figures for the Post-AI 6-Asset Economy study."""
+"""12-Figure Publication-Grade 300-DPI Visualization Suite for Post-AI Economy v5.0."""
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict
-import numpy as np
-import pandas as pd
+from typing import Any, Dict
 import matplotlib
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-
-plt.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "axes.edgecolor": "#334155",
-        "axes.linewidth": 0.9,
-        "axes.grid": True,
-        "grid.alpha": 0.25,
-        "grid.linestyle": "--",
-        "figure.facecolor": "white",
-        "axes.facecolor": "#FAFBFD",
-    }
-)
 
 PALETTE = {
-    "navy": "#0F172A",
-    "blue": "#1D4ED8",
-    "teal": "#0D9488",
-    "amber": "#D97706",
-    "crimson": "#DC2626",
-    "purple": "#7C3AED",
-    "slate": "#64748B",
+    "ink": "#111827",
+    "slate": "#4B5563",
+    "teal": "#0F766E",
+    "cobalt": "#1D4ED8",
+    "amber": "#B45309",
+    "crimson": "#B91C1C",
+    "emerald": "#047857",
+    "violet": "#6D28D9",
+    "grid": "#E5E7EB",
 }
 
 
-def generate_all_figures(
-    paths_10yr: Dict[str, np.ndarray],
-    paths_15yr: Dict[str, np.ndarray],
+def _style_ax(ax: plt.Axes) -> None:
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#CBD5E1")
+    ax.spines["bottom"].set_color("#CBD5E1")
+    ax.grid(True, linestyle="--", linewidth=0.6, alpha=0.65, color=PALETTE["grid"])
+    ax.tick_params(colors=PALETTE["ink"], labelsize=9.0)
+
+
+def generate_v5_figures(
+    paths_10: Dict[str, np.ndarray],
+    paths_15: Dict[str, np.ndarray],
+    surv_15: Dict[str, np.ndarray],
     df_10yr: pd.DataFrame,
-    df_theta: pd.DataFrame,
-    df_stress: pd.DataFrame,
-    w_star: np.ndarray,
-    theta_star: float,
-    out_dir: Path,
+    df_15yr: pd.DataFrame,
+    df_theta_fixed: pd.DataFrame,
+    df_theta_reopt: pd.DataFrame,
+    theta_summary: Dict[str, Any],
+    df_models: pd.DataFrame,
+    df_ablations: pd.DataFrame,
+    df_sobol: pd.DataFrame,
+    df_sensitivity: pd.DataFrame,
+    df_stress16: pd.DataFrame,
+    df_mes: pd.DataFrame,
+    df_stage_grid: pd.DataFrame,
+    df_conv: pd.DataFrame,
+    accounting_ledger: Dict[str, float],
+    df_comp: pd.DataFrame,
+    comp_paths: Dict[str, Dict[str, np.ndarray]],
+    df_opt_bench: pd.DataFrame,
+    df_calib: pd.DataFrame,
+    df_industries: pd.DataFrame,
+    figures_dir: Path,
 ) -> None:
-    """Render all 4 manuscript figures at 300 DPI."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    _plot_fig1_trajectories(paths_10yr, paths_15yr, out_dir / "fig1_wealth_trajectories_10yr_15yr.png")
-    _plot_fig2_two_tier_theta(df_theta, theta_star, out_dir / "fig2_two_tier_theta_theorem.png")
-    _plot_fig3_kelly_and_stress(w_star, df_stress, out_dir / "fig3_kelly_portfolio_and_stress.png")
-    _plot_fig4_purity_phase_space(df_10yr, out_dir / "fig4_purity_vs_wealth_phase_space.png")
+    """Generate all 12 publication-grade 300-DPI figures for v5.0."""
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "axes.titleweight": "bold"})
 
-
-def _plot_fig1_trajectories(
-    paths_10yr: Dict[str, np.ndarray],
-    paths_15yr: Dict[str, np.ndarray],
-    out_path: Path,
-) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.4), dpi=300)
-
-    ax = axes[0]
-    t10 = np.arange(41) / 4.0
+    # 1. Wealth Fan Trajectories (10yr & 15yr)
+    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.2), dpi=300)
     specs_10 = [
-        ("12. Mega-Cap Infrastructure Baron (W0=20, Owns P + D)", "Mega-Cap Infra Baron (P+D)", PALETTE["navy"], "-"),
-        ("10. Kelly-Optimal Fixed Sovereign (u*, theta*)", "Kelly-Optimal Sovereign (u*, θ*)", PALETTE["teal"], "-"),
-        ("9. Regulated/Clinical Sovereign Triad (K + F + L + R)", "Regulated Sovereign (K+F+L+R)", PALETTE["blue"], "--"),
-        ("8. Creator/Market Sovereign Triad (K + F + D + R)", "Creator Sovereign (K+F+D+R)", PALETTE["amber"], "-."),
-        ("0. Unmoated Cognitive Worker (Standard Labor)", "Unmoated Cognitive Worker", PALETTE["slate"], ":"),
-        ("1. Pure Private Vault (K Only -> Echo Chamber)", "Single-Asset Collapse (K/F/D/L Only)", PALETTE["crimson"], "-"),
+        ("A10. Fixed Kelly (40q-optimized)", PALETTE["cobalt"], "-", "Fixed Kelly (40q)"),
+        ("A9. Regulated/Clinical Triad (K + F + L + R)", PALETTE["teal"], "-", "Regulated Triad"),
+        ("A8. Creator Triad (K + F + D + R)", PALETTE["amber"], "--", "Creator Triad"),
+        ("A0. Equal-Weight Naive (1/6 each, theta=10%)", PALETTE["slate"], ":", "Equal-Weight (1/6)"),
+        ("A7. Silent Hermit Vault (K + F, theta=0%)", PALETTE["crimson"], "-.", "Silent Hermit (0%)"),
     ]
-    for key, label, color, ls in specs_10:
-        arr = paths_10yr[key]
-        med = np.median(arr, axis=0)
-        p25, p75 = np.percentile(arr, [25, 75], axis=0)
-        ax.plot(t10, med, label=label, color=color, linestyle=ls, linewidth=2.2)
-        ax.fill_between(t10, p25, p75, color=color, alpha=0.10)
+    q10 = np.arange(41) / 4.0
+    for key, col, ls, lbl in specs_10:
+        if key in paths_10:
+            p = paths_10[key]
+            med = np.median(p, axis=0)
+            p10, p90 = np.percentile(p, [10, 90], axis=0)
+            axes[0].plot(q10, med, color=col, ls=ls, lw=2.2, label=f"{lbl} ({med[-1]:.2f}x)")
+            if "Kelly" in lbl or "Regulated" in lbl:
+                axes[0].fill_between(q10, p10, p90, color=col, alpha=0.12)
+    axes[0].set_title("A. 10-Year Controlled Fan Trajectories (Suite A)", fontsize=10.5)
+    axes[0].set_xlabel("Years")
+    axes[0].set_ylabel("Enterprise Value Multiplier (V_t / V_0)")
+    axes[0].legend(frameon=False, fontsize=8.5, loc="upper left")
+    _style_ax(axes[0])
 
-    ax.axhline(1.0, color="#94A3B8", linestyle="--", linewidth=0.9)
-    ax.set_yscale("log")
-    ax.set_ylim(0.015, 25)
-    ax.set_xlabel("Years", fontsize=11, fontweight="bold")
-    ax.set_ylabel("Normalized Wealth Multiple W(t) / W0 (log scale)", fontsize=10.5, fontweight="bold")
-    ax.set_title("A. 10-Year 'i-Shaped' Bifurcation Across Archetypes", fontsize=11.5, fontweight="bold", pad=10)
-    ax.legend(fontsize=8.3, loc="lower left", frameon=True, framealpha=0.92)
-
-    ax2 = axes[1]
-    t15 = np.arange(61) / 4.0
     specs_15 = [
-        ("12. Mega-Cap Infrastructure Baron (W0=20, Owns P + D)", "Mega-Cap Infra Baron (45.0x)", PALETTE["navy"], "-"),
-        ("11. Two-Stage Sovereign (Stage 1 K+F+Moat -> Stage 2 P)", "Two-Stage Sovereign -> P Lock-In (42.4x)", PALETTE["purple"], "-"),
-        ("10. Kelly-Optimal Fixed Sovereign (u*, theta*)", "Kelly-Optimal Asset-Light (40.8x)", PALETTE["teal"], "--"),
-        ("9. Regulated/Clinical Sovereign Triad (K + F + L + R)", "Regulated Triad (36.2x)", PALETTE["blue"], "-."),
-        ("8. Creator/Market Sovereign Triad (K + F + D + R)", "Creator Triad (22.9x)", PALETTE["amber"], ":"),
+        ("A13. Optimized Two-Stage (60q-optimized)", PALETTE["emerald"], "-", "Optimized Two-Stage (60q)"),
+        ("A11. Fixed Kelly (60q-optimized)", PALETTE["cobalt"], "-", "Fixed Kelly (60q-opt)"),
+        ("A12. Hardcoded Two-Stage (v3 rule)", PALETTE["amber"], "--", "Hardcoded Two-Stage (v3)"),
+        ("A9. Regulated/Clinical Triad (K + F + L + R)", PALETTE["teal"], "-.", "Regulated Triad"),
     ]
-    for key, label, color, ls in specs_15:
-        arr = paths_15yr[key]
-        med = np.median(arr, axis=0)
-        p25, p75 = np.percentile(arr, [25, 75], axis=0)
-        ax2.plot(t15, med, label=label, color=color, linestyle=ls, linewidth=2.2)
-        ax2.fill_between(t15, p25, p75, color=color, alpha=0.10)
-
-    ax2.axhline(5.0, color=PALETTE["purple"], linestyle=":", linewidth=1.1, alpha=0.8)
-    ax2.text(0.4, 5.6, "MES Threshold (W = 5.0×)", fontsize=8.5, color=PALETTE["purple"], fontweight="bold")
-    ax2.set_xlabel("Years", fontsize=11, fontweight="bold")
-    ax2.set_ylabel("Normalized Wealth Multiple W(t) / W0 (linear scale)", fontsize=10.5, fontweight="bold")
-    ax2.set_title("B. 15-Year Phase Transition: Stage-2 Physical Bottleneck Crossover", fontsize=11.5, fontweight="bold", pad=10)
-    ax2.legend(fontsize=8.3, loc="upper left", frameon=True, framealpha=0.92)
-
-    fig.tight_layout(pad=2.0)
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    q15 = np.arange(61) / 4.0
+    for key, col, ls, lbl in specs_15:
+        if key in paths_15:
+            p = paths_15[key]
+            med = np.median(p, axis=0)
+            p10, p90 = np.percentile(p, [10, 90], axis=0)
+            axes[1].plot(q15, med, color=col, ls=ls, lw=2.2, label=f"{lbl} ({med[-1]:.1f}x)")
+            if "Optimized" in lbl or "60q-opt" in lbl:
+                axes[1].fill_between(q15, p10, p90, color=col, alpha=0.12)
+    axes[1].set_title("B. 15-Year Horizon-Matched Fan Trajectories", fontsize=10.5)
+    axes[1].set_xlabel("Years")
+    axes[1].set_ylabel("Enterprise Value Multiplier (V_t / V_0)")
+    axes[1].legend(frameon=False, fontsize=8.5, loc="upper left")
+    _style_ax(axes[1])
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig01_wealth_fan_trajectories_10yr_15yr.png", dpi=300)
     plt.close(fig)
 
+    # 2. Kaplan-Meier Survival Curves (15yr)
+    fig, ax = plt.subplots(figsize=(9.6, 4.8), dpi=300)
+    surv_specs = [
+        ("A13. Optimized Two-Stage (60q-optimized)", PALETTE["emerald"], "-", "Optimized Two-Stage"),
+        ("A11. Fixed Kelly (60q-optimized)", PALETTE["cobalt"], "--", "Fixed Kelly (60q)"),
+        ("A8. Creator Triad (K + F + D + R)", PALETTE["amber"], "-", "Creator Triad"),
+        ("A0. Equal-Weight Naive (1/6 each, theta=10%)", PALETTE["slate"], "-.", "Equal-Weight (1/6)"),
+        ("A7. Silent Hermit Vault (K + F, theta=0%)", PALETTE["violet"], ":", "Silent Hermit (0%)"),
+        ("A6. Open-Source R&D (44% K + 44% F, theta=85%)", PALETTE["crimson"], "-", "Open-Source (85%)"),
+    ]
+    for key, col, ls, lbl in surv_specs:
+        if key in surv_15:
+            ax.plot(q15, 100.0 * surv_15[key], color=col, ls=ls, lw=2.2, label=lbl)
+    ax.set_ylim(-2, 104)
+    ax.set_xlabel("Years")
+    ax.set_ylabel("Enterprise Survival Rate (% Non-Bankrupt)")
+    ax.set_title("Kaplan-Meier Survival Curves Under Absorbing Cash-Flow Bankruptcy (15-Year Horizon)", fontsize=10.5)
+    ax.legend(frameon=False, fontsize=8.5, loc="center right")
+    _style_ax(ax)
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig02_survival_curves_kaplan_meier.png", dpi=300)
+    plt.close(fig)
 
-def _plot_fig2_two_tier_theta(df_theta: pd.DataFrame, theta_star: float, out_path: Path) -> None:
-    fig, ax1 = plt.subplots(figsize=(9.5, 5.2), dpi=300)
-    x = df_theta["Theta_Public_Pct"].values
-    med = df_theta["Median_Mult"].values
-    p10 = df_theta["P10_Mult"].values
-    p90 = df_theta["P90_Mult"].values
-    ruin = df_theta["Ruin_Prob_%"].values
-
-    ax1.plot(x, med, color=PALETTE["blue"], marker="o", linewidth=2.5, markersize=6, label="10-Yr Median Multiple (left)")
-    ax1.fill_between(x, p10, p90, color=PALETTE["blue"], alpha=0.15, label="P10–P90 Confidence Band")
-    ax1.axvline(theta_star * 100.0, color=PALETTE["teal"], linestyle="--", linewidth=1.6, label=f"Optimal θ* = {theta_star*100:.1f}%")
-
-    ax1.annotate(
-        "Silent Hermit Trap\n(0% Public -> 0.05×)",
-        xy=(0.0, med[0]),
-        xytext=(6.0, 1.8),
-        arrowprops=dict(arrowstyle="->", color=PALETTE["crimson"], lw=1.2),
-        fontsize=8.8,
-        color=PALETTE["crimson"],
-        fontweight="bold",
-    )
-    ax1.annotate(
-        f"90/10 Optimum\n(θ*={theta_star*100:.1f}% -> {med.max():.2f}×)",
-        xy=(theta_star * 100.0, med.max()),
-        xytext=(19.5, med.max() + 0.7),
-        arrowprops=dict(arrowstyle="->", color=PALETTE["teal"], lw=1.2),
-        fontsize=9.0,
-        color=PALETTE["teal"],
-        fontweight="bold",
-    )
-    ax1.annotate(
-        "Scraper Distillation\nCollapse (>40% Open)",
-        xy=(40.0, 0.1),
-        xytext=(44.0, 2.2),
-        arrowprops=dict(arrowstyle="->", color=PALETTE["crimson"], lw=1.2),
-        fontsize=8.8,
-        color=PALETTE["crimson"],
-        fontweight="bold",
-    )
-
-    ax1.set_xlabel("Two-Tier Public Surface Exposure Ratio θ (%)", fontsize=11, fontweight="bold")
-    ax1.set_ylabel("10-Year Wealth Multiple (×)", fontsize=11, fontweight="bold", color=PALETTE["blue"])
-    ax1.set_ylim(-0.2, max(p90) * 1.15)
-    ax1.set_xlim(-2, 88)
-
+    # 3. 201-Point Openness Trade-off
+    fig, ax1 = plt.subplots(figsize=(9.6, 5.0), dpi=300)
+    lo5, hi5 = theta_summary["near_optimal_5pct_interval"]
+    ax1.axvspan(lo5, hi5, color=PALETTE["teal"], alpha=0.14, label=f"5% Near-Optimal CE Band ({lo5:.1f}%–{hi5:.1f}%)")
+    ax1.plot(df_theta_fixed["Theta_Public_Pct"], df_theta_fixed["CE_Mult"], color=PALETTE["cobalt"], lw=2.3, label="201-Pt Fixed-Weight J(θ, u*)")
+    ax1.plot(df_theta_reopt["Theta_Public_Pct"], df_theta_reopt["Reopt_CE_Mult"], color=PALETTE["emerald"], lw=2.1, marker="o", ms=4.5, ls="--", label="Reoptimized Profile J*(θ)")
+    ax1.axvline(theta_summary["peak_theta_pct"], color=PALETTE["ink"], ls=":", lw=1.2, label=f"Peak θ* = {theta_summary['peak_theta_pct']:.1f}%")
+    ax1.set_xlim(0, 80)
+    ax1.set_xlabel("Public Disclosure Ratio θ (%)")
+    ax1.set_ylabel("10-Year Certainty-Equivalent Multiplier (CE)")
+    ax1.set_title("201-Point Public Disclosure Surface: Fixed vs. Reoptimized Openness Profiles", fontsize=10.5)
+    _style_ax(ax1)
     ax2 = ax1.twinx()
-    ax2.plot(x, ruin, color=PALETTE["crimson"], linestyle=":", marker="s", linewidth=2.0, markersize=5, label="Ruin Probability % (right)")
-    ax2.set_ylabel("Ruin Probability (%)", fontsize=11, fontweight="bold", color=PALETTE["crimson"])
-    ax2.set_ylim(-5, 112)
-    ax2.grid(False)
+    ax2.plot(df_theta_fixed["Theta_Public_Pct"], df_theta_fixed["Bankruptcy_Prob_%"], color=PALETTE["crimson"], lw=1.6, ls="-.", alpha=0.85, label="Bankruptcy Prob (%)")
+    ax2.set_ylabel("Absorbing Bankruptcy Probability (%)", color=PALETTE["crimson"])
+    ax2.spines["top"].set_visible(False)
+    l1, lb1 = ax1.get_legend_handles_labels()
+    l2, lb2 = ax2.get_legend_handles_labels()
+    ax1.legend(l1 + l2, lb1 + lb2, frameon=False, fontsize=8.5, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig03_openness_201pt_fixed_vs_reopt.png", dpi=300)
+    plt.close(fig)
 
-    lines1, labels1 = ax1.get_legend_handles_labels()
-    lines2, labels2 = ax2.get_legend_handles_labels()
-    ax1.legend(
-        lines1 + lines2,
-        labels1 + labels2,
-        loc="center right",
-        bbox_to_anchor=(0.985, 0.62),
-        fontsize=8.6,
-        frameon=True,
-        framealpha=0.95,
+    # 4. 4 Competing Structural Models (A/B/C/D) & 10 Ablations
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.4), dpi=300)
+    asset_cols = ["w_P_%", "w_L_%", "w_F_%", "w_K_%", "w_D_%", "w_R_%"]
+    asset_names = ["P", "L", "F", "K", "D", "R"]
+    colors = [PALETTE["slate"], PALETTE["violet"], PALETTE["teal"], PALETTE["cobalt"], PALETTE["amber"], PALETTE["emerald"]]
+    x = np.arange(len(df_models))
+    bottom = np.zeros(len(df_models))
+    for col, aname, c in zip(asset_cols, asset_names, colors):
+        vals = df_models[col].values
+        axes[0].bar(x, vals, bottom=bottom, color=c, width=0.54, label=aname)
+        bottom += vals
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(["Model A\n(Canonical)", "Model B\n(Conserv.)", "Model C\n(Calib.)", "Model D\n(Decomp.)"], fontsize=8.5)
+    axes[0].set_ylabel("Optimal Kelly Weight (%)")
+    axes[0].set_title("A. Invariance Across 4 Competing Structural Models", fontsize=10.5)
+    axes[0].legend(frameon=False, ncol=6, loc="upper center", bbox_to_anchor=(0.5, -0.14), fontsize=8.5)
+    _style_ax(axes[0])
+
+    ab_sub = df_ablations[df_ablations["Ablation"] != "Full v5.0 Baseline"].sort_values("Delta_Log_W")
+    y_pos = np.arange(len(ab_sub))
+    bcols = [PALETTE["crimson"] if v < 0 else PALETTE["teal"] for v in ab_sub["Delta_Log_W"]]
+    axes[1].barh(y_pos, ab_sub["Delta_Log_W"], color=bcols, height=0.65)
+    axes[1].axvline(0.0, color=PALETTE["ink"], lw=1.0)
+    axes[1].set_yticks(y_pos)
+    axes[1].set_yticklabels(ab_sub["Ablation"], fontsize=8.5)
+    axes[1].set_xlabel("Δ Expected Log-Wealth vs. Full v5.0 Baseline")
+    axes[1].set_title("B. 10-Mechanism Counterfactual Ablation Suite", fontsize=10.5)
+    _style_ax(axes[1])
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig04_structural_models_and_ablations.png", dpi=300)
+    plt.close(fig)
+
+    # 5. Sobol First/Total Sensitivity + OAT Tornado
+    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.2), dpi=300)
+    dsob = df_sobol.sort_values("Sobol_Total_Order_STi", ascending=True)
+    ys = np.arange(len(dsob))
+    axes[0].barh(ys + 0.17, dsob["Sobol_Total_Order_STi"], height=0.34, color=PALETTE["cobalt"], label="Total-Order S_Ti")
+    axes[0].barh(ys - 0.17, dsob["Sobol_First_Order_Si"], height=0.34, color=PALETTE["teal"], label="First-Order S_i")
+    axes[0].set_yticks(ys)
+    axes[0].set_yticklabels(dsob["Parameter"], fontsize=9)
+    axes[0].set_xlabel("Variance Share of 10-Year Expected Log-Wealth")
+    axes[0].set_title("A. Variance-Based Sobol Global Sensitivity Indices", fontsize=10.5)
+    axes[0].legend(frameon=False, fontsize=8.5, loc="lower right")
+    _style_ax(axes[0])
+
+    ds = df_sensitivity.sort_values("OAT_Swing_LogW", ascending=True)
+    yt = np.arange(len(ds))
+    base_lw = float(ds["Base_LogW"].iloc[0])
+    axes[1].barh(yt + 0.16, ds["OAT_High_LogW"] - base_lw, left=base_lw, color=PALETTE["emerald"], height=0.32, label="High Parameter Bound")
+    axes[1].barh(yt - 0.16, ds["OAT_Low_LogW"] - base_lw, left=base_lw, color=PALETTE["amber"], height=0.32, label="Low Parameter Bound")
+    axes[1].axvline(base_lw, color=PALETTE["ink"], lw=1.1, ls="--")
+    axes[1].set_yticks(yt)
+    axes[1].set_yticklabels(ds["Parameter"], fontsize=9)
+    axes[1].set_xlabel("Expected Terminal Log-Wealth")
+    axes[1].set_title("B. One-at-a-Time (OAT) Tornado Swing", fontsize=10.5)
+    axes[1].legend(frameon=False, fontsize=8.5, loc="lower right")
+    _style_ax(axes[1])
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig05_sobol_and_lhs_sensitivity.png", dpi=300)
+    plt.close(fig)
+
+    # 6. 16-Regime + Markov Stress Matrix
+    ce_cols = [c for c in df_stress16.columns if c.endswith("_CE")]
+    mat = df_stress16[ce_cols].values.astype(float)
+    fig, ax = plt.subplots(figsize=(10.5, 6.8), dpi=300)
+    im = ax.imshow(mat, cmap="YlGnBu", aspect="auto")
+    ax.set_yticks(np.arange(len(df_stress16)))
+    ax.set_yticklabels(df_stress16["Regime"], fontsize=8.5)
+    ax.set_xticks(np.arange(len(ce_cols)))
+    ax.set_xticklabels([c.replace("_CE", "") for c in ce_cols], fontsize=9)
+    for i in range(mat.shape[0]):
+        for j in range(mat.shape[1]):
+            val = mat[i, j]
+            tc = "white" if val > np.nanmedian(mat) * 1.25 else PALETTE["ink"]
+            ax.text(j, i, f"{val:.2f}x", ha="center", va="center", color=tc, fontsize=8)
+    cbar = fig.colorbar(im, ax=ax, shrink=0.85)
+    cbar.set_label("10-Year Certainty-Equivalent Multiplier (CE)")
+    ax.set_title("17-Environment Stress Matrix (16 Shocks + Markov Switching)", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig06_regime_stress_matrix_17.png", dpi=300)
+    plt.close(fig)
+
+    # 7. 2D Stage-Transition Heatmap & 8-Mode MES Comparison
+    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.0), dpi=300)
+    piv = df_stage_grid.pivot(index="Switch_Threshold_M", columns="Stage2_Physical_Pct", values="CE_Mult_15yr")
+    im2 = axes[0].imshow(piv.values, cmap="viridis", aspect="auto")
+    axes[0].set_yticks(np.arange(len(piv.index)))
+    axes[0].set_yticklabels([f"M={m:.0f}" for m in piv.index], fontsize=9)
+    axes[0].set_xticks(np.arange(len(piv.columns)))
+    axes[0].set_xticklabels([f"{p:.0f}%" for p in piv.columns], fontsize=9)
+    axes[0].set_xlabel("Stage-2 Physical Infrastructure Allocation u_P (%)")
+    axes[0].set_ylabel("Switching Threshold M (x V_0)")
+    axes[0].set_title("A. 15-Year Two-Stage Response Surface (CE Mult)", fontsize=10.5)
+    for i in range(piv.shape[0]):
+        for j in range(piv.shape[1]):
+            axes[0].text(j, i, f"{piv.values[i, j]:.0f}x", ha="center", va="center", color="white", fontsize=8)
+    fig.colorbar(im2, ax=axes[0], shrink=0.85)
+
+    lbls = [f"{r.MES_Mode[:3]}\n{r.MES_Transition}" for r in df_mes.itertuples()]
+    xm = np.arange(len(lbls))
+    axes[1].bar(xm - 0.18, df_mes["Fixed60_CE"], width=0.36, color=PALETTE["cobalt"], label="Fixed Kelly (60q)")
+    axes[1].bar(xm + 0.18, df_mes["TwoStage_CE"], width=0.36, color=PALETTE["emerald"], label="Opt. Two-Stage (60q)")
+    axes[1].set_xticks(xm)
+    axes[1].set_xticklabels(lbls, fontsize=8)
+    axes[1].set_ylabel("15-Year CE Multiplier")
+    axes[1].set_title("B. Robustness Across All 8 MES Modes & Transitions", fontsize=10.5)
+    axes[1].legend(frameon=False, fontsize=8.5)
+    _style_ax(axes[1])
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig07_stage_transition_heatmap_and_mes.png", dpi=300)
+    plt.close(fig)
+
+    # 8. Monte Carlo Convergence (N=50,000) & Accounting Waterfall
+    fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.9), dpi=300)
+    axes[0].plot(df_conv["N_mc"], df_conv["Median_Mult"], marker="o", color=PALETTE["cobalt"], lw=2.0, label="Median Multiplier")
+    axes[0].fill_between(df_conv["N_mc"], df_conv["Median_CI95_Low"], df_conv["Median_CI95_High"], color=PALETTE["cobalt"], alpha=0.18, label="95% Bootstrap CI")
+    axes[0].set_xscale("log")
+    axes[0].set_xlabel("Monte Carlo Trajectories (N, up to 50,000)")
+    axes[0].set_ylabel("10-Year Median Multiplier")
+    axes[0].set_title("A. Monte Carlo Convergence & 95% Bootstrap Precision", fontsize=10.5)
+    axes[0].legend(frameon=False, fontsize=8.5)
+    _style_ax(axes[0])
+
+    wf_labels = ["Init Cash", "+Revenue", "-Opex", "-Reinvest", "-Shocks", "Final Cash", "+Assets", "Final EV"]
+    wf_vals = [
+        accounting_ledger["Initial_Cash"],
+        accounting_ledger["Cum_Revenue_Median"],
+        -accounting_ledger["Cum_Opex_Median"],
+        -accounting_ledger["Cum_Reinvest_Median"],
+        -accounting_ledger["Cum_Shock_Median"],
+        accounting_ledger["Final_Cash_Median"],
+        accounting_ledger["Final_Asset_Value_Median"],
+        accounting_ledger["Final_EV_Median"],
+    ]
+    wf_cols = [PALETTE["slate"], PALETTE["teal"], PALETTE["crimson"], PALETTE["amber"], PALETTE["crimson"], PALETTE["cobalt"], PALETTE["emerald"], PALETTE["ink"]]
+    axes[1].bar(np.arange(len(wf_labels)), wf_vals, color=wf_cols, width=0.6)
+    axes[1].axhline(0.0, color=PALETTE["ink"], lw=0.9)
+    axes[1].set_xticks(np.arange(len(wf_labels)))
+    axes[1].set_xticklabels(wf_labels, rotation=25, ha="right", fontsize=8.5)
+    axes[1].set_ylabel("Normalized Capital Units (W0 = 1.0)")
+    axes[1].set_title("B. Explicit Cash-Flow & Enterprise Value Waterfall", fontsize=10.5)
+    _style_ax(axes[1])
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig08_mc_convergence_50k_and_waterfall.png", dpi=300)
+    plt.close(fig)
+
+    # 9. Multi-Agent Competitive Economy (HHI/Gini + Crowding vs Defectors)
+    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.2), dpi=300)
+    qc = np.arange(len(comp_paths["Heterogeneous_Ecology"]["gini"])) / 4.0
+    axes[0].plot(qc, comp_paths["Heterogeneous_Ecology"]["gini"], color=PALETTE["cobalt"], lw=2.2, label="Heterogeneous Market Gini")
+    axes[0].plot(qc, comp_paths["Heterogeneous_Ecology"]["hhi"], color=PALETTE["teal"], lw=2.0, ls="--", label="Heterogeneous Market HHI")
+    axes[0].plot(qc, comp_paths["All_Kelly_Crowding"]["gini"], color=PALETTE["amber"], lw=2.0, ls=":", label="All-Kelly Crowding Gini")
+    axes[0].plot(qc, comp_paths["Crowded_Market_With_Defectors"]["gini"], color=PALETTE["emerald"], lw=2.0, ls="-.", label="Crowded + Defectors Gini")
+    axes[0].set_xlabel("Years")
+    axes[0].set_ylabel("Concentration / Inequality Index [0, 1]")
+    axes[0].set_title("A. Endogenous Market Concentration & Inequality (M=24 Firms)", fontsize=10.5)
+    axes[0].legend(frameon=False, fontsize=8.5)
+    _style_ax(axes[0])
+
+    # Bar comparison of CE multipliers across competitive ecologies
+    sub_e3 = df_comp[df_comp["Ecology"] == "Crowded_Market_With_Defectors"]
+    sub_e2 = df_comp[df_comp["Ecology"] == "All_Kelly_Crowding"]
+    sub_e1 = df_comp[(df_comp["Ecology"] == "Heterogeneous_Ecology") & (df_comp["Group"].isin(["6_FixedKelly", "7_OptTwoStage", "5_RegulatedTriad"]))]
+    bar_names = (
+        [f"Hetero: {g.split('_')[1]}" for g in sub_e1["Group"]]
+        + ["All-Kelly\n(24 Clones)"]
+        + [f"Defector Mkt:\n{g.split('_', 1)[1].replace('_', ' ')}" for g in sub_e3["Group"]]
     )
-    ax1.set_title("The 90/10 Two-Tier Split Theorem: Visibility vs. Scraper Distillation", fontsize=12.5, fontweight="bold", pad=12)
-
+    bar_ces = list(sub_e1["CE_Mult"]) + list(sub_e2["CE_Mult"]) + list(sub_e3["CE_Mult"])
+    b_c = [PALETTE["cobalt"]] * len(sub_e1) + [PALETTE["crimson"]] + [PALETTE["amber"], PALETTE["teal"], PALETTE["emerald"]]
+    xb = np.arange(len(bar_names))
+    axes[1].bar(xb, bar_ces, color=b_c[:len(xb)], width=0.58)
+    axes[1].set_xticks(xb)
+    axes[1].set_xticklabels(bar_names, rotation=22, ha="right", fontsize=8)
+    axes[1].set_ylabel("15-Year Competitive CE Multiplier")
+    axes[1].set_title("B. Strategic Crowding Erosion & Contrarian Defector Advantage", fontsize=10.5)
+    _style_ax(axes[1])
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.savefig(figures_dir / "fig09_multi_agent_competition_crowding.png", dpi=300)
     plt.close(fig)
 
+    # 10. 6-Algorithm Optimizer Benchmark & Risk-Return Frontier
+    fig, axes = plt.subplots(1, 2, figsize=(13.4, 5.0), dpi=300)
+    yo = np.arange(len(df_opt_bench))
+    axes[0].barh(yo, df_opt_bench["Test_10k_CE_Mult"], color=PALETTE["cobalt"], height=0.6)
+    axes[0].set_yticks(yo)
+    axes[0].set_yticklabels(df_opt_bench["Algorithm"], fontsize=9)
+    axes[0].set_xlabel("Untouched Out-of-Sample Test CE Multiplier (20,000 Paths)")
+    axes[0].set_title("A. 6-Algorithm Optimizer Benchmark (Out-of-Sample Test)", fontsize=10.5)
+    _style_ax(axes[0])
 
-def _plot_fig3_kelly_and_stress(w_star: np.ndarray, df_stress: pd.DataFrame, out_path: Path) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.2), dpi=300, gridspec_kw={"width_ratios": [1.0, 1.35]})
-
-    ax = axes[0]
-    labels = ["A1: Physical\n(P)", "A2: Liability\n(L)", "A3: Feedback\n(F)", "A4: Private\nKnow. (K)", "A5: Distrib.\n(D)", "A6: Relational\n(R)"]
-    vals = w_star * 100.0
-    colors = [PALETTE["slate"], PALETTE["purple"], PALETTE["teal"], PALETTE["blue"], PALETTE["amber"], PALETTE["navy"]]
-    bars = ax.barh(labels, vals, color=colors, edgecolor="#1E293B", linewidth=0.7)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 48)
-    ax.set_xlabel("Optimal Reinvestment Share (%)", fontsize=10.5, fontweight="bold")
-    ax.set_title("A. Kelly-Optimal Fixed Portfolio (W0 = 1.0)", fontsize=11.5, fontweight="bold", pad=10)
-    for bar, v in zip(bars, vals):
-        ax.text(v + 0.8, bar.get_y() + bar.get_height() / 2.0, f"{v:.1f}%", va="center", fontsize=9.5, fontweight="bold")
-
-    ax2 = axes[1]
-    short_names = [
-        "Creator Triad\n(K+F+D+R)",
-        "Regulated Triad\n(K+F+L+R)",
-        "Kelly-Optimal\n(u*, θ*)",
-        "Two-Stage\n(-> P Lock-in)",
-        "Mega-Cap\nBaron (P+D)",
-    ]
-    sub = df_stress.iloc[1:6].reset_index(drop=True)
-    x = np.arange(len(short_names))
-    width = 0.19
-    regimes = [
-        ("baseline_Mult", "Baseline", PALETTE["blue"]),
-        ("hyper_slop_Mult", "Hyper-Slop", PALETTE["crimson"]),
-        ("deregulation_Mult", "Deregulation", PALETTE["amber"]),
-        ("extreme_compute_Mult", "Extreme Compute", PALETTE["teal"]),
-    ]
-    for i, (col, lbl, col_hex) in enumerate(regimes):
-        ax2.bar(x + (i - 1.5) * width, sub[col].values, width=width, label=lbl, color=col_hex, edgecolor="#1E293B", linewidth=0.5)
-
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(short_names, fontsize=8.8)
-    ax2.set_ylabel("10-Year Median Wealth Multiple (×)", fontsize=10.5, fontweight="bold")
-    ax2.set_title("B. Macro Regime Stress Test Across Top Strategies", fontsize=11.5, fontweight="bold", pad=10)
-    ax2.legend(fontsize=8.5, loc="upper left", frameon=True, framealpha=0.94)
-
-    fig.tight_layout(pad=2.0)
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    # Risk-Return Frontier on 15-yr Suite A survivors
+    surv_df = df_15yr[df_15yr["CE_Mult"] > 0.5]
+    axes[1].scatter(surv_df["CVaR_5_Mult"], surv_df["CE_Mult"], s=85, color=PALETTE["emerald"], edgecolor=PALETTE["ink"], zorder=3)
+    for _, r in surv_df.iterrows():
+        short_lbl = r["Strategy"].split(".")[0]
+        axes[1].annotate(short_lbl, (r["CVaR_5_Mult"], r["CE_Mult"]), xytext=(6, 4), textcoords="offset points", fontsize=8.5)
+    axes[1].set_xlabel("15-Year Tail Protection: 5% CVaR Multiplier (Higher = Safer)")
+    axes[1].set_ylabel("15-Year Certainty-Equivalent Multiplier (CE)")
+    axes[1].set_title("B. 15-Year Strategic Risk–Return Frontier (Suite A Survivors)", fontsize=10.5)
+    _style_ax(axes[1])
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig10_six_optimizers_and_risk_frontier.png", dpi=300)
     plt.close(fig)
 
+    # 11. Empirical Stylized-Facts Calibration & Validation Diagnostics
+    fig, ax = plt.subplots(figsize=(10.2, 4.9), dpi=300)
+    yc = np.arange(len(df_calib))
+    z_cols = [PALETTE["cobalt"] if sp == "calibration" else PALETTE["emerald"] for sp in df_calib["Split"]]
+    ax.axvspan(-2.0, 2.0, color=PALETTE["teal"], alpha=0.10, label="±2 SD Empirical Tolerance Band")
+    ax.barh(yc, df_calib["Z_Score_Error"], color=z_cols, height=0.58)
+    ax.axvline(0.0, color=PALETTE["ink"], lw=1.1)
+    ax.set_yticks(yc)
+    ax.set_yticklabels(df_calib["Moment_ID"], fontsize=8.5)
+    ax.set_xlabel("Standardized Residual Z = (Simulated - Empirical Target) / SD")
+    ax.set_title("Empirical Stylized-Facts Calibration (Blue) & Held-Out Validation (Green) Diagnostics", fontsize=10.5)
+    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
+    _style_ax(ax)
+    fig.tight_layout()
+    fig.savefig(figures_dir / "fig11_empirical_calibration_diagnostics.png", dpi=300)
+    plt.close(fig)
 
-def _plot_fig4_purity_phase_space(df_10yr: pd.DataFrame, out_path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(9.5, 5.5), dpi=300)
-
-    purities = df_10yr["End_Purity"].values
-    mults = df_10yr["Median_Mult"].values
-
-    for idx, row in df_10yr.iterrows():
-        color = PALETTE["teal"] if row["Median_Mult"] >= 3.0 else (PALETTE["slate"] if idx == 0 else PALETTE["crimson"])
-        size = 130 if row["Median_Mult"] >= 3.0 else 85
-        ax.scatter(row["End_Purity"], row["Median_Mult"], s=size, color=color, edgecolor="#0F172A", linewidth=0.9, zorder=4)
-
-    annotations = {
-        0: ("0. Cognitive Worker (0.71×)", (0.48, 1.15)),
-        1: ("1. Echo Chamber (K Only)", (0.04, 0.045)),
-        2: ("2. Data Graveyard (F Only)", (0.64, 0.045)),
-        6: ("6. Open-Source R&D", (0.16, 0.085)),
-        7: ("7. Silent Hermit (θ=0%)", (0.63, 0.34)),
-        8: ("8. Creator Triad (3.50×)", (0.63, 3.1)),
-        9: ("9. Regulated Triad (6.26×)", (0.59, 5.7)),
-        10: ("10. Kelly-Optimal (6.33×)", (0.60, 8.6)),
-        11: ("11. Two-Stage (4.53× @10y)", (0.57, 4.3)),
-        12: ("12. Mega-Cap Baron (14.6×)", (0.66, 14.5)),
-    }
-    for idx, (lbl, pos) in annotations.items():
-        ax.annotate(
-            lbl,
-            xy=(purities[idx], mults[idx]),
-            xytext=pos,
-            arrowprops=dict(arrowstyle="->", color="#475569", lw=0.8),
-            fontsize=8.4,
-            fontweight="bold" if mults[idx] >= 3.0 else "normal",
+    # 12. 5-Sector Decomposed Industry Calibrations (Model D)
+    fig, ax = plt.subplots(figsize=(10.4, 5.2), dpi=300)
+    xi = np.arange(len(df_industries))
+    bottom = np.zeros(len(df_industries))
+    for col, aname, c in zip(asset_cols, asset_names, colors):
+        vals = df_industries[col].values
+        ax.bar(xi, vals, bottom=bottom, color=c, width=0.54, label=aname)
+        bottom += vals
+    for idx, row in df_industries.iterrows():
+        ax.text(
+            idx, 102.0,
+            f"θ*={row['theta_star_%']:.1f}% | CE={row['CE_Mult']:.1f}x\nOwned-D={row['D_Owned_Stock_Share_%']:.0f}%",
+            ha="center", va="bottom", fontsize=8, color=PALETTE["ink"],
         )
-
-    ax.set_yscale("log")
-    ax.set_xlim(-0.02, 1.05)
-    ax.set_ylim(0.012, 24.0)
-    ax.axhline(1.0, color="#94A3B8", linestyle="--", linewidth=1.0)
-    ax.axvline(0.80, color=PALETTE["teal"], linestyle=":", linewidth=1.1, alpha=0.8)
-    ax.text(0.815, 0.90, "High-Purity\nZone (ρ > 0.80)", fontsize=8.6, color=PALETTE["teal"], fontweight="bold")
-    ax.set_xlabel("Terminal Signal Purity ρ_T = K+ / (K+ + 1.65 K-)", fontsize=11, fontweight="bold")
-    ax.set_ylabel("10-Year Median Wealth Multiple (log scale)", fontsize=11, fontweight="bold")
-    ax.set_title("Phase Space: Signal Purity vs. Capital Compounding (Why Purity Alone Is Insufficient)", fontsize=12, fontweight="bold", pad=11)
-
+    ax.set_ylim(0, 122)
+    ax.set_xticks(xi)
+    ax.set_xticklabels([s.replace("_", "\n").title() for s in df_industries["Industry"]], fontsize=9)
+    ax.set_ylabel("Optimal Kelly Weight (%)")
+    ax.set_title("Sector-Specific Optimal Allocations & Owned Channel Share (Model D Micro-Decomposed)", fontsize=10.5)
+    ax.legend(frameon=False, ncol=6, loc="upper center", bbox_to_anchor=(0.5, -0.14), fontsize=9)
+    _style_ax(ax)
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.savefig(figures_dir / "fig12_industry_decomposed_calibrations.png", dpi=300)
     plt.close(fig)

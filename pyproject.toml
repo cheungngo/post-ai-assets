@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "post-ai-economy"
-version = "3.0.0"
-description = "Stochastic optimal control and Monte Carlo simulation of the Post-AI Six-Asset Economy."
+version = "5.0.0"
+description = "Micro-Founded, Multi-Agent Competitive & Empirically Benchmarked Computational Economics Laboratory for the Post-AI Six-Asset Economy."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
@@ -14,7 +14,15 @@ dependencies = [
     "scipy>=1.11.0",
     "pandas>=2.0.0",
     "matplotlib>=3.8.0",
+    "pyyaml>=6.0",
 ]
+
+[project.scripts]
+postai = "post_ai_economy.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["archive", ".git"]

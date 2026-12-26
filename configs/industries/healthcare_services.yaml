@@ -1,0 +1,14 @@
+model_family: model_d_decomposed
+regime_name: healthcare_services
+description: 'Regulated clinical/biotech: durable licensure shield, high malpractice
+  exposure mitigated by insurance.'
+regime_overrides:
+  gamma_c: 0.09
+  gamma_s: 0.055
+  leak_open_coeff: 0.32
+  l_erosion: 0.025
+config_overrides:
+  r_bandwidth_sat: 0.14
+  p_lead_quarters: 2
+  static_license_scale: 0.085
+  l_insurance_mitigation: 0.4

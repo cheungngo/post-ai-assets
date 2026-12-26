@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Scarcity, Complementarity, and Crowding in a Post-AI Economy: A Stochastic Six-Asset Computational Laboratory"
+message: "If you use this software or framework, please cite it as below."
+type: software
+version: "5.0.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/cheungngo/post-ai-assets"
+license: MIT
+authors:
+  - family-names: "Cheung"
+    given-names: "Ngo"
+keywords:
+  - computational-economics
+  - ai-economics
+  - monte-carlo
+  - stochastic-control
+  - agent-based-modeling
+  - sensitivity-analysis
+  - reproducible-research

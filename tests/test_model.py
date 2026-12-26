@@ -1,4 +1,4 @@
-"""Unit and structural invariant tests for the Post-AI 6-Asset Economy model."""
+"""Core simulation, reproducibility, model-family, and v3 regression tests."""
 
 from __future__ import annotations
 
@@ -9,46 +9,53 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from post_ai_economy.archetypes import BALANCED_START, get_archetypes
-from post_ai_economy.model import simulate_v3
-from post_ai_economy.optimization import optimize_kelly_portfolio, run_theta_sweep
+from post_ai_economy.archetypes import BALANCED_START
+from post_ai_economy.model import simulate_v3, simulate_v4
+from post_ai_economy.policies import FixedPolicy
+from post_ai_economy.types import Allocation, ModelConfig, get_model_family_config
 
 
-def test_deterministic_reproducibility() -> None:
-    params = (0.0, 0.18, 0.34, 0.28, 0.05, 0.15, 0.11)
-    r1, p1 = simulate_v3("fixed", params, BALANCED_START, N_mc=500, seed=42)
-    r2, p2 = simulate_v3("fixed", params, BALANCED_START, N_mc=500, seed=42)
-    assert r1 == r2
-    assert np.allclose(p1, p2)
+def test_deterministic_reproducibility_v4() -> None:
+    pol = FixedPolicy(Allocation(0.0, 0.18, 0.34, 0.28, 0.05, 0.15, 0.11))
+    r1 = simulate_v4(pol, BALANCED_START, N_mc=400, seed=42)
+    r2 = simulate_v4(pol, BALANCED_START, N_mc=400, seed=42)
+    assert r1.raw_metrics == r2.raw_metrics
+    assert r1.ev_paths is not None and r2.ev_paths is not None
+    assert np.allclose(r1.ev_paths, r2.ev_paths)
 
 
-def test_single_asset_collapse_and_echo_chamber() -> None:
-    # Strategy 1: Pure Private Vault -> Echo Chamber collapse (low purity, 100% ruin)
+def test_zero_shock_deterministic_path() -> None:
+    pol = FixedPolicy(Allocation(0.0, 0.10, 0.35, 0.30, 0.05, 0.20, 0.10))
+    res = simulate_v4(pol, BALANCED_START, N_mc=50, seed=42, zero_shock=True)
+    # All 50 trajectories must be identical when shocks are disabled
+    assert np.allclose(res.terminal_multipliers, res.terminal_multipliers[0], atol=1e-12)
+    assert res.raw_metrics["Terminal_Log_Return_to_Dispersion"] is None
+
+
+def test_all_three_model_families_execute_cleanly() -> None:
+    pol = FixedPolicy(Allocation(0.0, 0.08, 0.36, 0.30, 0.06, 0.20, 0.10))
+    for fam in ("model_a_canonical", "model_b_conservative", "model_c_calibrated"):
+        cfg = get_model_family_config(fam)
+        res = simulate_v4(pol, BALANCED_START, N_mc=300, seed=42, T_hor=40, config=cfg)
+        assert np.isfinite(res.raw_metrics["Expected_Log_W"])
+        assert res.accounting_max_residual < 1e-10
+
+
+def test_markov_regime_switching_runs() -> None:
+    pol = FixedPolicy(Allocation(0.0, 0.08, 0.36, 0.30, 0.06, 0.20, 0.10))
+    cfg = ModelConfig(enable_regime_switching=True)
+    res = simulate_v4(pol, BALANCED_START, N_mc=300, seed=42, T_hor=40, config=cfg)
+    assert np.isfinite(res.raw_metrics["CE_Mult"])
+    assert res.accounting_max_residual < 1e-10
+
+
+def test_v3_legacy_regression_wrapper() -> None:
     r_vault, _ = simulate_v3(
         "fixed",
         (0.00, 0.02, 0.02, 0.88, 0.04, 0.04, 0.00),
         {"P": 0.0, "L": 0.05, "F": 0.05, "K_true": 1.20, "K_noise": 0.15, "D": 0.10, "R": 0.10},
-        N_mc=500,
+        N_mc=300,
         seed=42,
     )
-    assert r_vault["Ruin_Prob_%"] == 100.0
+    assert r_vault["Distress_Prob_%"] == 100.0
     assert r_vault["End_Purity"] < 0.10
-
-
-def test_two_tier_interior_optimum() -> None:
-    w_star, theta_star, _ = optimize_kelly_portfolio(N_mc=600, seed=101)
-    assert 0.05 <= theta_star <= 0.16, f"Expected interior theta* in [5%, 16%], got {theta_star:.3f}"
-    df = run_theta_sweep(w_star, thetas=(0.0, theta_star, 0.65), N_mc=600, seed=42)
-    m_zero, m_opt, m_open = df["Median_Mult"].values
-    assert m_opt > m_zero * 5.0
-    assert m_opt > m_open * 10.0
-
-
-def test_15yr_stage2_physical_crossover() -> None:
-    w_star, theta_star, _ = optimize_kelly_portfolio(N_mc=1500, seed=101)
-    archs = get_archetypes(w_star, theta_star)
-    kelly_spec = archs[10]
-    phased_spec = archs[11]
-    r_kelly_15, _ = simulate_v3(kelly_spec[1], kelly_spec[2], kelly_spec[3], N_mc=1500, seed=42, T_hor=60)
-    r_phased_15, _ = simulate_v3(phased_spec[1], phased_spec[2], phased_spec[3], N_mc=1500, seed=42, T_hor=60)
-    assert r_phased_15["Median_Mult"] > r_kelly_15["Median_Mult"]

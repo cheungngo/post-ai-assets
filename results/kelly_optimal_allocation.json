@@ -1,14 +1,122 @@
 {
-  "weights_pct": {
-    "Asset 1: Physical (P)": 0.0,
-    "Asset 2: Liability (L)": 3.9,
-    "Asset 3: Feedback (F)": 38.75,
-    "Asset 4: Private Knowledge (K)": 30.25,
-    "Asset 5: Distribution (D)": 0.0,
-    "Asset 6: Relational (R)": 27.11
+  "kelly_40q": {
+    "allocation": {
+      "P": 9.227293315686307e-35,
+      "L": 1.1241144509198798e-33,
+      "F": 0.45352488334653074,
+      "K": 0.2613965737710941,
+      "D": 1.2520179490001922e-28,
+      "R": 0.28507854288237516,
+      "theta": 0.1014990965214308
+    },
+    "diagnostics": {
+      "success": true,
+      "algorithm": "Powell (multi-start + val-selection + zero-pruning)",
+      "n_starts": 4,
+      "best_start_name": "knowledge_heavy",
+      "iterations": 14,
+      "function_evaluations": 1671,
+      "train_expected_log_w": 3.50922,
+      "validation_expected_log_w": 3.48172,
+      "untouched_test_expected_log_w": 3.49179,
+      "untouched_test_ce_mult": 32.8447,
+      "untouched_test_trajectories": 50000,
+      "tolerance": 1e-05,
+      "termination_reason": "ok",
+      "weight_std_across_starts": {
+        "Asset 1: Physical (P)": 0.0,
+        "Asset 2: Liability/Licensure (L)": 0.048,
+        "Asset 3: Empirical Feedback (F)": 0.085,
+        "Asset 4: Private Knowledge (K)": 0.033,
+        "Asset 5: Distribution (D)": 0.0,
+        "Asset 6: Relational Capital (R)": 0.033
+      },
+      "theta_std_across_starts": 0.044,
+      "horizon_quarters": 40,
+      "model_family": "model_a_canonical"
+    }
   },
-  "theta_star_pct": 9.34,
-  "private_vault_pct": 90.66,
-  "expected_log_w_opt": 1.8309,
-  "optimizer_success": true
+  "kelly_60q": {
+    "allocation": {
+      "P": 0.0,
+      "L": 0.0,
+      "F": 0.4302104231786033,
+      "K": 0.28523405525789086,
+      "D": 0.0,
+      "R": 0.2845555215635058,
+      "theta": 0.10277919306704936
+    },
+    "diagnostics": {
+      "success": true,
+      "algorithm": "Powell (multi-start + val-selection + zero-pruning)",
+      "n_starts": 4,
+      "best_start_name": "knowledge_heavy_pruned",
+      "iterations": 14,
+      "function_evaluations": 1282,
+      "train_expected_log_w": 5.35377,
+      "validation_expected_log_w": 5.33476,
+      "untouched_test_expected_log_w": 5.34127,
+      "untouched_test_ce_mult": 208.7768,
+      "untouched_test_trajectories": 50000,
+      "tolerance": 1e-05,
+      "termination_reason": "ok",
+      "weight_std_across_starts": {
+        "Asset 1: Physical (P)": 0.023,
+        "Asset 2: Liability/Licensure (L)": 0.0,
+        "Asset 3: Empirical Feedback (F)": 0.02,
+        "Asset 4: Private Knowledge (K)": 0.013,
+        "Asset 5: Distribution (D)": 0.0,
+        "Asset 6: Relational Capital (R)": 0.006
+      },
+      "theta_std_across_starts": 0.026,
+      "horizon_quarters": 60,
+      "model_family": "model_a_canonical"
+    }
+  },
+  "optimized_two_stage_60q": {
+    "switch_threshold_M": 14.999,
+    "stage1_allocation": {
+      "P": 9.227293315686307e-35,
+      "L": 1.1241144509198798e-33,
+      "F": 0.45352488334653074,
+      "K": 0.2613965737710941,
+      "D": 1.2520179490001922e-28,
+      "R": 0.28507854288237516,
+      "theta": 0.10173410322135808
+    },
+    "stage2_allocation": {
+      "P": 0.7881386989374578,
+      "L": 7.852748930475309e-35,
+      "F": 0.08294896330856703,
+      "K": 0.08783064682230321,
+      "D": 1.5854426657492281e-35,
+      "R": 0.04108169093167188,
+      "theta": 0.08233579259257214
+    },
+    "train_expected_log_w_60q": 6.0447,
+    "untouched_test_20k_log_w_60q": 6.043,
+    "untouched_test_20k_ce_mult_60q": 421.142,
+    "optimizer_success": true
+  },
+  "robust_maximin_40q": {
+    "regimes_considered": [
+      "baseline",
+      "hyper_slop",
+      "deregulation",
+      "ai_plateau",
+      "open_knowledge"
+    ],
+    "worst_case_expected_log_w": 2.5401,
+    "worst_case_ce_mult": 12.6807,
+    "allocation": {
+      "P": 1.9733048524020146e-34,
+      "L": 4.3787051934582803e-35,
+      "F": 0.44528065229706415,
+      "K": 0.2290296930523835,
+      "D": 1.1976531650939342e-16,
+      "R": 0.3256896546505523,
+      "theta": 0.09063832358486916
+    },
+    "optimizer_success": true
+  }
 }

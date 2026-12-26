@@ -1,0 +1,13 @@
+parameter,baseline,unit,status,range_low,range_high,validation_status,source
+gamma_c,0.1,quarterly_exponential_rate,calibrated_to_literature,0.03,0.2,partially_grounded,Historical LLM inference cost deflation (~33% annualized conservative floor)
+gamma_s,0.065,quarterly_exponential_rate,exploratory_assumption,0.01,0.15,unvalidated,Author calibration of synthetic content volume growth
+eta_compute,0.26,dimensionless_elasticity,exploratory_assumption,0.08,0.5,unvalidated,Sub-linear compute-to-output leverage elasticity
+leak_open_coeff,0.48,quarterly_leakage_rate,exploratory_assumption,0.05,0.9,unvalidated,Author calibration of scraper/distillation erosion at full exposure
+l_erosion,0.055,quarterly_depreciation_rate,exploratory_assumption,0.01,0.15,unvalidated,Institutional and regulatory moat decay
+reinvest_rate,0.22,capital_reinvestment_scale,calibrated_to_cashflow,0.08,0.4,cashflow_consistent,Target quarterly reinvestment cap bounded by earned OCF and WC floor
+reinvest_exp,0.72,dimensionless_exponent,exploratory_assumption,0.45,0.95,unvalidated,Sub-linear reinvestment scaling with enterprise value
+F_half,0.38,asset_stock_units,exploratory_assumption,0.12,0.9,high_sensitivity_unvalidated,Michaelis-Menten half-saturation for empirical falsification filter
+noise_penalty,1.65,dimensionless_multiplier,exploratory_assumption,0.6,2.8,high_sensitivity_unvalidated,Asymmetric penalty of contaminated knowledge K_noise on signal purity
+mes_threshold,5.0,normalized_enterprise_value,exploratory_assumption,2.0,12.0,sensitivity_tested,Minimum Efficient Scale for physical bottleneck tolls (absolute or relative)
+engine_scale,1.88,revenue_multiplier,calibrated_to_cashflow,1.4,2.4,cashflow_consistent,v4.0 cash-flow-consistent gross operating margin scale (replaces unbilled v3 0.48)
+working_capital_floor,0.25,fraction_of_W0,corporate_finance_standard,0.1,0.5,accounting_invariant,"Minimum liquidity buffer (max(0.25*W0, 2.5*opex)) protecting against noise insolvency"

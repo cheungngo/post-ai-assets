@@ -1,0 +1,4 @@
+Model_Family,w_P_%,w_L_%,w_F_%,w_K_%,w_D_%,w_R_%,theta_star_%,Median_Mult,CE_Mult,Expected_Log_W,CAGR_%,Bankruptcy_Prob_%,End_Purity
+model_a_canonical,0.0,0.0,45.07,26.54,0.0,28.39,10.18,36.111,34.063,3.5282,43.14,0.0,0.962
+model_b_conservative,0.0,3.11,46.84,24.76,0.0,25.3,7.51,15.986,14.033,2.6414,31.94,0.2,0.938
+model_c_calibrated,0.0,1.68,46.43,25.01,0.0,26.88,9.71,31.446,28.928,3.3648,41.17,0.0,0.959

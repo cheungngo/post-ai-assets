@@ -1,0 +1,29 @@
+{
+  "Heterogeneous_Ecology": {
+    "n_firms": 24,
+    "horizon_qtr": 60,
+    "terminal_HHI": 0.3,
+    "terminal_Gini": 0.791,
+    "terminal_Survivors_of_M": 12.0,
+    "final_feedback_congestion_mult": 2.159,
+    "final_physical_scarcity_mult": 1.193
+  },
+  "All_Kelly_Crowding": {
+    "n_firms": 24,
+    "horizon_qtr": 60,
+    "terminal_HHI": 0.046,
+    "terminal_Gini": 0.2155,
+    "terminal_Survivors_of_M": 23.73,
+    "final_feedback_congestion_mult": 2.297,
+    "final_physical_scarcity_mult": 2.4
+  },
+  "Crowded_Market_With_Defectors": {
+    "n_firms": 24,
+    "horizon_qtr": 60,
+    "terminal_HHI": 0.2526,
+    "terminal_Gini": 0.6282,
+    "terminal_Survivors_of_M": 23.61,
+    "final_feedback_congestion_mult": 2.302,
+    "final_physical_scarcity_mult": 1.517
+  }
+}

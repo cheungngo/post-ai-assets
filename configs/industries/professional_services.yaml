@@ -1,0 +1,14 @@
+model_family: model_d_decomposed
+regime_name: professional_services
+description: 'Law/consulting/advisory: strong relational & private-feedback moats,
+  tight human bandwidth.'
+regime_overrides:
+  gamma_c: 0.09
+  gamma_s: 0.06
+  leak_open_coeff: 0.4
+  l_erosion: 0.045
+config_overrides:
+  r_bandwidth_sat: 0.24
+  p_lead_quarters: 0
+  f_gain: 1.15
+  d_owned_invest_share: 0.85

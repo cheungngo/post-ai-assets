@@ -1,0 +1,11 @@
+model_family: "model_a_canonical"
+regime_name: "baseline"
+regime_overrides:
+  gamma_c: 0.10
+  gamma_s: 0.065
+  leak_open_coeff: 0.48
+  l_erosion: 0.055
+config_overrides:
+  reinvest_rate: 0.22
+  mes_threshold: 5.0
+  working_capital_floor: 0.25

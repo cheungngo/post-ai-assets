@@ -1,0 +1,12 @@
+Ablation,Median_Mult,CE_Mult,Expected_Log_W,Delta_Log_W,Bankruptcy_Prob_%,End_Purity
+Full v4.0 Baseline,35.674,33.758,3.5192,0.0,0.0,0.961
+No Knowledge Leakage,106.838,106.735,4.6703,1.1511,0.0,0.985
+No Public Credibility Effect,20.706,19.974,2.9944,-0.5248,0.0,0.954
+No Synthetic Slop Growth,52.173,50.988,3.9316,0.4124,0.0,0.97
+No Feedback Purity Mechanism,27.596,27.272,3.3059,-0.2133,0.0,0.824
+No Relational Moat,0.02,0.02,-3.912,-7.4312,100.0,0.0
+No Physical MES Threshold,35.674,33.758,3.5192,0.0,0.0,0.961
+No Liability Tail Shocks,37.019,36.718,3.6033,0.0841,0.0,0.964
+No Knowledge Contamination,109.561,109.459,4.6956,1.1763,0.0,1.0
+No Asset Complementarity (Additive),51.323,51.102,3.9338,0.4146,0.0,0.978
+No AI Cost Decline (Pre-AI Control),4.44,3.539,1.2638,-2.2554,0.5,0.917

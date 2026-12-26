@@ -1,7 +1,18 @@
-Strategy,baseline_Mult,baseline_Ruin_%,hyper_slop_Mult,hyper_slop_Ruin_%,deregulation_Mult,deregulation_Ruin_%,extreme_compute_Mult,extreme_compute_Ruin_%
-"7. Silent Hermit Vault (K + F, Open=0%, Zero Proof)",0.25,57.8,0.02,97.1,0.02,99.9,0.58,21.1
-8. Creator/Market Sovereign Triad (K + F + D + R),3.56,0.1,1.24,5.6,3.07,0.2,7.52,0.0
-9. Regulated/Clinical Sovereign Triad (K + F + L + R),6.33,0.0,3.36,0.1,3.79,0.1,11.32,0.0
-"10. Kelly-Optimal Fixed Sovereign (u*, theta*)",6.45,0.0,3.48,0.2,4.62,0.1,12.28,0.0
-11. Two-Stage Sovereign (Stage 1 K+F+Moat -> Stage 2 P),4.62,0.0,2.22,0.3,2.78,0.2,9.42,0.0
-"12. Mega-Cap Infrastructure Baron (W0=20, Owns P + D)",14.64,0.0,14.6,0.0,14.67,0.0,20.46,0.0
+Regime,A8_CE,A8_Bankrupt_%,A9_CE,A9_Bankrupt_%,A10_CE,A10_Bankrupt_%,A13_CE,A13_Bankrupt_%,A14_CE,A14_Bankrupt_%
+baseline,8.164,1.33,13.693,0.0,33.128,0.0,33.534,0.0,31.625,0.0
+hyper_slop,0.171,27.2,1.15,6.27,10.293,0.8,10.327,0.8,12.259,0.13
+deregulation,1.519,8.33,2.046,4.47,21.275,0.0,21.506,0.0,21.77,0.0
+extreme_compute,34.831,0.07,41.456,0.0,74.865,0.0,79.555,0.0,70.698,0.0
+ai_plateau,2.516,2.0,5.378,0.0,12.965,0.0,13.105,0.0,12.532,0.0
+compute_scarcity,0.615,8.73,2.075,1.27,7.887,0.07,7.899,0.07,8.149,0.0
+energy_shock,8.164,1.33,13.693,0.0,33.128,0.0,32.227,0.0,31.625,0.0
+credit_crisis,0.073,40.93,0.38,10.27,3.741,2.73,3.736,2.8,4.703,1.53
+trust_collapse,0.02,99.87,0.03,77.4,0.026,88.73,0.026,88.73,0.034,76.4
+data_restriction,0.02,100.0,0.022,92.73,0.025,87.13,0.025,87.2,0.037,63.87
+open_knowledge,0.616,13.73,3.928,1.73,18.284,0.07,18.477,0.07,20.27,0.0
+strong_ip,26.04,0.0,30.296,0.0,48.502,0.0,49.569,0.0,44.208,0.0
+platform_fragmentation,0.193,24.2,4.21,1.33,21.041,0.0,21.263,0.0,21.867,0.0
+infra_overcapacity,8.164,1.33,13.693,0.0,33.128,0.0,29.665,0.0,31.625,0.0
+demand_recession,0.02,100.0,0.02,99.87,0.021,97.73,0.021,97.73,0.022,94.27
+combined_crisis,0.02,100.0,0.02,100.0,0.02,100.0,0.02,100.0,0.02,100.0
+markov_switching,2.166,8.67,5.144,1.87,19.668,0.53,19.867,0.53,19.935,0.2

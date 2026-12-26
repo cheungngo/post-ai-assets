@@ -1,0 +1,13 @@
+model_family: model_d_decomposed
+regime_name: industrial
+description: 'Energy/manufacturing/logistics: higher physical tolls, 2-quarter capex
+  lag, lower MES barrier.'
+regime_overrides:
+  gamma_c: 0.08
+  gamma_s: 0.04
+  leak_open_coeff: 0.3
+  p_toll_mult: 1.35
+config_overrides:
+  r_bandwidth_sat: 0.08
+  p_lead_quarters: 2
+  mes_threshold: 3.5

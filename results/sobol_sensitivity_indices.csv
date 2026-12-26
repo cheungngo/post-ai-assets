@@ -1,0 +1,11 @@
+Parameter,Baseline,Range,Sobol_First_Order_Si,Sobol_Total_Order_STi,Interaction_Share_STi_minus_Si
+F_half,0.38,"[0.12, 0.9]",0.2788,0.7254,0.4466
+noise_penalty,1.65,"[0.6, 2.8]",0.0,0.4453,0.4453
+reinvest_rate,0.22,"[0.08, 0.4]",0.0733,0.2252,0.1519
+eta_compute,0.26,"[0.08, 0.5]",0.0,0.1057,0.1057
+gamma_c,0.1,"[0.03, 0.2]",0.0,0.1036,0.1036
+gamma_s,0.065,"[0.01, 0.15]",0.0,0.0886,0.0886
+l_erosion,0.055,"[0.01, 0.15]",0.0037,0.061,0.0573
+leak_open_coeff,0.48,"[0.05, 0.9]",0.0,0.0249,0.0249
+reinvest_exp,0.72,"[0.45, 0.95]",0.0,0.0041,0.0041
+mes_threshold,5.0,"[2.0, 12.0]",0.0,0.0,0.0

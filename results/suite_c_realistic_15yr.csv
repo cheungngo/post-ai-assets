@@ -1,0 +1,6 @@
+Strategy,Median_Mult,Median_CI95_Low,Median_CI95_High,P10_Mult,P90_Mult,CE_Mult,Expected_Log_W,CAGR_%,Annualized_Sharpe,Sortino_Ratio,Max_Drawdown_Median_%,CVaR_5_Mult,Distress_Prob_%,Bankruptcy_Prob_%,Bankruptcy_95_Upper_%,Recovery_Prob_%,End_Purity,Terminal_Log_Return_to_Dispersion
+C0. Unmoated Cognitive Worker (W0=1),0.1874,0.1845,0.1902,0.113,0.2674,0.1766,-1.734,-10.5618,-1.7927,-1.3395,83.6043,0.0644,96.2,1.08,1.5668,0.0,0.5,-4.2997
+"C1. Sovereign Small Node (Kelly 40q, W0=1)",212.8004,211.969,213.4594,189.5381,232.8089,207.7127,5.3362,42.9546,2.5844,10.3988,19.9495,153.9004,0.12,0.12,0.3522,0.0,0.9868,15.7537
+"C2. Scaling Sovereign (Opt Two-Stage, W0=1)",440.7214,437.5538,443.4812,353.6205,506.3624,421.5124,6.0438,50.0644,2.9273,11.949,19.9507,240.083,0.12,0.12,0.3522,0.0,0.9739,15.3051
+"C3. Mid-Market Regulated Firm (W0=5, L+F+K+R)",72.2038,71.9285,72.4366,65.915,79.3857,72.2429,4.28,33.016,3.2745,46.2194,0.6774,62.6058,0.0,0.0,0.1198,100.0,0.9916,59.8151
+"C4. Mega-Cap Infrastructure Baron (W0=20, P+D)",84.7188,84.413,85.0167,77.6722,92.5735,84.7351,4.4395,34.4411,5.6365,149.5669,0.0,73.5176,0.0,0.0,0.1198,100.0,0.9882,63.2046
